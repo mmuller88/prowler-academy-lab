@@ -1,0 +1,6 @@
+# Environment-specific threshold for iam_user_accesskey_unused.
+# Default is 45 days. Access key 2 on user prowler is a break-glass key last
+# used 137 days ago. The accepted unused window for that key is 180 days.
+# Access key 1 (565 days) stays FAIL.
+aws:
+  max_unused_access_keys_days: 180

@@ -1,0 +1,1 @@
+{"tool": "prowler_get_findings_overview", "args": {"provider_id": "30d8b008-bb9d-4898-8981-af1590a4c56e", "status": "FAIL"}, "fetched_at": "2026-12-13T14:16:30.161412+00:00", "response": {"data": {"type": "findings-severity-overview", "id": "n/a", "attributes": {"critical": 4, "high": 221, "medium": 387, "low": 158, "informational": 0}}, "meta": {"version": "v1"}}}

@@ -1,0 +1,24 @@
+{
+  "tool": "prowler_get_findings_overview",
+  "args": {
+    "provider_id": "30d8b008-bb9d-4898-8981-af1590a4c56e",
+    "breakdown": "severity"
+  },
+  "fetched_at": "2026-12-13T14:07:08.336616+00:00",
+  "response": {
+    "data": {
+      "type": "findings-severity-overview",
+      "id": "n/a",
+      "attributes": {
+        "critical": 149,
+        "high": 605,
+        "medium": 688,
+        "low": 192,
+        "informational": 0
+      }
+    },
+    "meta": {
+      "version": "v1"
+    }
+  }
+}

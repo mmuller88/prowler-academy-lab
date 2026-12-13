@@ -1,0 +1,1 @@
+{"tool": "prowler_search_security_findings", "args": {"provider_id": "30d8b008-bb9d-4898-8981-af1590a4c56e", "category": "gen-ai"}, "fetched_at": "2026-12-13T14:16:34.304458+00:00", "response": {"count": 5, "sample_status": ["FAIL", "FAIL", "FAIL", "FAIL", "FAIL"]}}

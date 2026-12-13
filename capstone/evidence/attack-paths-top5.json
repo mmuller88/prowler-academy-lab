@@ -1,0 +1,58 @@
+{
+  "tool": "prowler_list_attack_paths_queries",
+  "scan_id": "01a188b2-0abe-7823-913f-8ad9e089ddf9",
+  "completed_at": "2026-10-29T18:17:00Z",
+  "note": "Live prowler_run_attack_paths_query on 2026-12-13 returned HTTP 500. The same-day attack-paths scan 01a26fb9-1a2a-7a71-9251-b8a49fda774f failed because Neo4j could not start a transaction. These five queries are the ones whose cached result_summary.has_data was true.",
+  "queries": [
+    {
+      "id": "aws-s3-anonymous-access-buckets",
+      "name": "S3 Buckets with Anonymous Access",
+      "description": "Find S3 buckets that allow anonymous access within the selected account.",
+      "short_description": "Find S3 buckets that allow anonymous access.",
+      "result_summary": {
+        "status": "ok",
+        "has_data": true
+      }
+    },
+    {
+      "id": "aws-iam-statements-allow-all-actions",
+      "name": "IAM Statements Allowing All Actions",
+      "description": "Find IAM policy statements that allow all actions via '*' within the selected account.",
+      "short_description": "Find IAM policy statements that allow all actions via wildcard (*).",
+      "result_summary": {
+        "status": "ok",
+        "has_data": true
+      }
+    },
+    {
+      "id": "aws-elbv2-internet-exposed",
+      "name": "Internet-Exposed ALB/NLB Load Balancers",
+      "description": "Find ELBv2 load balancers exposed to the internet along with their listeners.",
+      "short_description": "Find ELBv2 (ALB/NLB) load balancers exposed to the internet with their listeners.",
+      "result_summary": {
+        "status": "ok",
+        "has_data": true
+      }
+    },
+    {
+      "id": "aws-batch-privesc-passrole-submit-job",
+      "name": "AWS Batch Job Submission with Privileged Role (BATCH-001)",
+      "description": "Detect principals who can pass IAM roles, register AWS Batch job definitions, and submit jobs. This lets an actor register a job definition referencing a privileged job role and submit it, executing arbitrary commands as that role.",
+      "short_description": "Register and submit an AWS Batch job that runs with a privileged job-role to gain that role's permissions.",
+      "result_summary": {
+        "status": "ok",
+        "has_data": true
+      }
+    },
+    {
+      "id": "aws-cloudformation-privesc-passrole-create-stack",
+      "name": "CloudFormation Stack Creation with Privileged Role (CLOUDFORMATION-001)",
+      "description": "Detect principals who can pass IAM roles and create CloudFormation stacks. This allows launching a stack with a malicious template that executes with the passed role's permissions, enabling creation of resources like IAM users, Lambda functions, or EC2 instances controlled by the attacker.",
+      "short_description": "Create a CloudFormation stack with a privileged role to provision arbitrary AWS resources.",
+      "result_summary": {
+        "status": "ok",
+        "has_data": true
+      }
+    }
+  ]
+}

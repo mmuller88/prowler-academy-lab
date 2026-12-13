@@ -1,0 +1,9 @@
+BEFORE default max_unused_access_keys_days=45
+PASS <root_account> | User <root_account> does not have access keys.
+FAIL prowler/AccessKey1 | User prowler has not used access key 1 in the last 45 days (565 days).
+FAIL prowler/AccessKey2 | User prowler has not used access key 2 in the last 45 days (137 days).
+PASS prowler-scan-user | User prowler-scan-user does not have unused access keys for 45 days.
+AFTER capstone/prowler/config.yaml max_unused_access_keys_days=180
+PASS <root_account> | User <root_account> does not have access keys.
+FAIL prowler/AccessKey1 | User prowler has not used access key 1 in the last 180 days (565 days).
+PASS prowler-scan-user | User prowler-scan-user does not have unused access keys for 180 days.

@@ -1,0 +1,2443 @@
+{
+  "tool": "prowler_list_attack_paths_queries",
+  "args": {
+    "scan_id": "01a188b2-0abe-7823-913f-8ad9e089ddf9"
+  },
+  "fetched_at": "2026-12-13T14:07:09.778843+00:00",
+  "response": {
+    "data": [
+      {
+        "type": "attack-paths-scans",
+        "id": "aws-internet-exposed-ec2-sensitive-s3-access",
+        "attributes": {
+          "name": "Internet-Exposed EC2 with Sensitive S3 Access",
+          "short_description": "Find SSH-exposed EC2 instances that can assume roles to read tagged sensitive S3 buckets.",
+          "description": "Detect EC2 instances with SSH exposed to the internet that can assume higher-privileged roles to read tagged sensitive S3 buckets despite bucket-level public access blocks.",
+          "attribution": null,
+          "provider": "aws",
+          "parameters": [
+            {
+              "name": "tag_key",
+              "label": "Tag key",
+              "data_type": "string",
+              "description": "Tag key to filter the S3 bucket, e.g. DataClassification.",
+              "placeholder": "DataClassification"
+            },
+            {
+              "name": "tag_value",
+              "label": "Tag value",
+              "data_type": "string",
+              "description": "Tag value to filter the S3 bucket, e.g. Sensitive.",
+              "placeholder": "Sensitive"
+            }
+          ],
+          "outcome": {
+            "kind": "public_exposure",
+            "label": "Public exposure",
+            "partial": false
+          },
+          "result_summary": null
+        }
+      },
+      {
+        "type": "attack-paths-scans",
+        "id": "aws-rds-instances",
+        "attributes": {
+          "name": "RDS Instances Inventory",
+          "short_description": "List all provisioned RDS database instances in the account.",
+          "description": "List the selected AWS account alongside the RDS instances it owns.",
+          "attribution": null,
+          "provider": "aws",
+          "parameters": [],
+          "outcome": {
+            "kind": "resource_inventory",
+            "label": "Resource inventory",
+            "partial": true
+          },
+          "result_summary": {
+            "status": "ok",
+            "has_data": false
+          }
+        }
+      },
+      {
+        "type": "attack-paths-scans",
+        "id": "aws-rds-unencrypted-storage",
+        "attributes": {
+          "name": "Unencrypted RDS Instances",
+          "short_description": "Find RDS instances with storage encryption disabled.",
+          "description": "Find RDS instances with storage encryption disabled within the selected account.",
+          "attribution": null,
+          "provider": "aws",
+          "parameters": [],
+          "outcome": {
+            "kind": "resource_inventory",
+            "label": "Resource inventory",
+            "partial": true
+          },
+          "result_summary": {
+            "status": "ok",
+            "has_data": false
+          }
+        }
+      },
+      {
+        "type": "attack-paths-scans",
+        "id": "aws-s3-anonymous-access-buckets",
+        "attributes": {
+          "name": "S3 Buckets with Anonymous Access",
+          "short_description": "Find S3 buckets that allow anonymous access.",
+          "description": "Find S3 buckets that allow anonymous access within the selected account.",
+          "attribution": null,
+          "provider": "aws",
+          "parameters": [],
+          "outcome": {
+            "kind": "public_exposure",
+            "label": "Public exposure",
+            "partial": false
+          },
+          "result_summary": {
+            "status": "ok",
+            "has_data": true
+          }
+        }
+      },
+      {
+        "type": "attack-paths-scans",
+        "id": "aws-iam-statements-allow-all-actions",
+        "attributes": {
+          "name": "IAM Statements Allowing All Actions",
+          "short_description": "Find IAM policy statements that allow all actions via wildcard (*).",
+          "description": "Find IAM policy statements that allow all actions via '*' within the selected account.",
+          "attribution": null,
+          "provider": "aws",
+          "parameters": [],
+          "outcome": {
+            "kind": "resource_inventory",
+            "label": "Resource inventory",
+            "partial": true
+          },
+          "result_summary": {
+            "status": "ok",
+            "has_data": true
+          }
+        }
+      },
+      {
+        "type": "attack-paths-scans",
+        "id": "aws-iam-statements-allow-delete-policy",
+        "attributes": {
+          "name": "IAM Statements Allowing Policy Deletion",
+          "short_description": "Find IAM policy statements that allow iam:DeletePolicy.",
+          "description": "Find IAM policy statements that allow the iam:DeletePolicy action within the selected account.",
+          "attribution": null,
+          "provider": "aws",
+          "parameters": [],
+          "outcome": {
+            "kind": "resource_inventory",
+            "label": "Resource inventory",
+            "partial": true
+          },
+          "result_summary": {
+            "status": "ok",
+            "has_data": false
+          }
+        }
+      },
+      {
+        "type": "attack-paths-scans",
+        "id": "aws-iam-statements-allow-create-actions",
+        "attributes": {
+          "name": "IAM Statements Allowing Create Actions",
+          "short_description": "Find IAM policy statements that allow any create action.",
+          "description": "Find IAM policy statements that allow actions containing 'create' within the selected account.",
+          "attribution": null,
+          "provider": "aws",
+          "parameters": [],
+          "outcome": {
+            "kind": "resource_inventory",
+            "label": "Resource inventory",
+            "partial": true
+          },
+          "result_summary": {
+            "status": "ok",
+            "has_data": true
+          }
+        }
+      },
+      {
+        "type": "attack-paths-scans",
+        "id": "aws-ec2-instances-internet-exposed",
+        "attributes": {
+          "name": "Internet-Exposed EC2 Instances",
+          "short_description": "Find EC2 instances flagged as exposed to the internet.",
+          "description": "Find EC2 instances flagged as exposed to the internet within the selected account.",
+          "attribution": null,
+          "provider": "aws",
+          "parameters": [],
+          "outcome": {
+            "kind": "public_exposure",
+            "label": "Public exposure",
+            "partial": false
+          },
+          "result_summary": {
+            "status": "ok",
+            "has_data": false
+          }
+        }
+      },
+      {
+        "type": "attack-paths-scans",
+        "id": "aws-security-groups-open-internet-facing",
+        "attributes": {
+          "name": "Open Security Groups on Internet-Facing Resources",
+          "short_description": "Find internet-facing resources with security groups allowing inbound from 0.0.0.0/0.",
+          "description": "Find internet-facing resources associated with security groups that allow inbound access from '0.0.0.0/0'.",
+          "attribution": null,
+          "provider": "aws",
+          "parameters": [],
+          "outcome": {
+            "kind": "public_exposure",
+            "label": "Public exposure",
+            "partial": false
+          },
+          "result_summary": {
+            "status": "ok",
+            "has_data": false
+          }
+        }
+      },
+      {
+        "type": "attack-paths-scans",
+        "id": "aws-classic-elb-internet-exposed",
+        "attributes": {
+          "name": "Internet-Exposed Classic Load Balancers",
+          "short_description": "Find Classic Load Balancers exposed to the internet with their listeners.",
+          "description": "Find Classic Load Balancers exposed to the internet along with their listeners.",
+          "attribution": null,
+          "provider": "aws",
+          "parameters": [],
+          "outcome": {
+            "kind": "public_exposure",
+            "label": "Public exposure",
+            "partial": false
+          },
+          "result_summary": {
+            "status": "ok",
+            "has_data": false
+          }
+        }
+      },
+      {
+        "type": "attack-paths-scans",
+        "id": "aws-elbv2-internet-exposed",
+        "attributes": {
+          "name": "Internet-Exposed ALB/NLB Load Balancers",
+          "short_description": "Find ELBv2 (ALB/NLB) load balancers exposed to the internet with their listeners.",
+          "description": "Find ELBv2 load balancers exposed to the internet along with their listeners.",
+          "attribution": null,
+          "provider": "aws",
+          "parameters": [],
+          "outcome": {
+            "kind": "public_exposure",
+            "label": "Public exposure",
+            "partial": false
+          },
+          "result_summary": {
+            "status": "ok",
+            "has_data": true
+          }
+        }
+      },
+      {
+        "type": "attack-paths-scans",
+        "id": "aws-public-ip-resource-lookup",
+        "attributes": {
+          "name": "Resource Lookup by Public IP",
+          "short_description": "Find the AWS resource associated with a given public IP address.",
+          "description": "Given a public IP address, find the related AWS resource and its adjacent node within the selected account.",
+          "attribution": null,
+          "provider": "aws",
+          "parameters": [
+            {
+              "name": "ip",
+              "label": "IP address",
+              "data_type": "string",
+              "description": "Public IP address, e.g. 192.0.2.0.",
+              "placeholder": "192.0.2.0"
+            }
+          ],
+          "outcome": {
+            "kind": "public_exposure",
+            "label": "Public exposure",
+            "partial": false
+          },
+          "result_summary": null
+        }
+      },
+      {
+        "type": "attack-paths-scans",
+        "id": "aws-apprunner-privesc-passrole-create-service",
+        "attributes": {
+          "name": "App Runner Service Creation with Privileged Role (APPRUNNER-001)",
+          "short_description": "Create an App Runner service with a privileged IAM role to gain its permissions.",
+          "description": "Detect principals who can pass IAM roles and create App Runner services. This allows creating a service with a privileged role attached, gaining that role's permissions via StartCommand execution, a container web shell, or a malicious apprunner.yaml configuration.",
+          "attribution": {
+            "text": "pathfinding.cloud - APPRUNNER-001 - iam:PassRole + apprunner:CreateService",
+            "link": "https://pathfinding.cloud/paths/apprunner-001"
+          },
+          "provider": "aws",
+          "parameters": [],
+          "outcome": {
+            "kind": "code_execution",
+            "label": "Code execution",
+            "partial": false
+          },
+          "result_summary": {
+            "status": "ok",
+            "has_data": false
+          }
+        }
+      },
+      {
+        "type": "attack-paths-scans",
+        "id": "aws-apprunner-privesc-update-service",
+        "attributes": {
+          "name": "App Runner Service Update for Role Access (APPRUNNER-002)",
+          "short_description": "Update an existing App Runner service to leverage its already-attached privileged role.",
+          "description": "Detect principals who can update existing App Runner services. This allows modifying a service's configuration to execute arbitrary code with the service's already-attached IAM role, without requiring iam:PassRole. Exploitation methods include injecting a malicious StartCommand, updating to a container image with a web shell, or pointing to a repository with a malicious apprunner.yaml file.",
+          "attribution": {
+            "text": "pathfinding.cloud - APPRUNNER-002 - apprunner:UpdateService",
+            "link": "https://pathfinding.cloud/paths/apprunner-002"
+          },
+          "provider": "aws",
+          "parameters": [],
+          "outcome": {
+            "kind": "code_execution",
+            "label": "Code execution",
+            "partial": false
+          },
+          "result_summary": {
+            "status": "ok",
+            "has_data": false
+          }
+        }
+      },
+      {
+        "type": "attack-paths-scans",
+        "id": "aws-batch-privesc-passrole-submit-job",
+        "attributes": {
+          "name": "AWS Batch Job Submission with Privileged Role (BATCH-001)",
+          "short_description": "Register and submit an AWS Batch job that runs with a privileged job-role to gain that role's permissions.",
+          "description": "Detect principals who can pass IAM roles, register AWS Batch job definitions, and submit jobs. This lets an actor register a job definition referencing a privileged job role and submit it, executing arbitrary commands as that role.",
+          "attribution": {
+            "text": "pathfinding.cloud - BATCH-001 - iam:PassRole + batch:RegisterJobDefinition + batch:SubmitJob",
+            "link": "https://pathfinding.cloud/paths/batch-001"
+          },
+          "provider": "aws",
+          "parameters": [],
+          "outcome": {
+            "kind": "code_execution",
+            "label": "Code execution",
+            "partial": false
+          },
+          "result_summary": {
+            "status": "ok",
+            "has_data": true
+          }
+        }
+      },
+      {
+        "type": "attack-paths-scans",
+        "id": "aws-batch-privesc-submit-existing-job",
+        "attributes": {
+          "name": "AWS Batch Existing Job Definition Submission (BATCH-002)",
+          "short_description": "Submit an existing AWS Batch job definition bound to a privileged job role to run commands as that role.",
+          "description": "Detect principals who can submit AWS Batch jobs. Using an existing job definition that references a privileged job role, an actor can submit a job and execute commands as that role without iam:PassRole. The graph does not model which job definition is bound to which role, so this lists every role trusting the ecs-tasks.amazonaws.com service; each result needs manual review to confirm an existing job definition actually uses the role.",
+          "attribution": {
+            "text": "pathfinding.cloud - BATCH-002 - batch:SubmitJob",
+            "link": "https://pathfinding.cloud/paths/batch-002"
+          },
+          "provider": "aws",
+          "parameters": [],
+          "outcome": {
+            "kind": "code_execution",
+            "label": "Code execution",
+            "partial": false
+          },
+          "result_summary": {
+            "status": "ok",
+            "has_data": true
+          }
+        }
+      },
+      {
+        "type": "attack-paths-scans",
+        "id": "aws-bedrock-privesc-passrole-code-interpreter",
+        "attributes": {
+          "name": "Bedrock Code Interpreter with Privileged Role (BEDROCK-001)",
+          "short_description": "Create a Bedrock AgentCore Code Interpreter with a privileged role attached.",
+          "description": "Detect principals who can pass IAM roles and create Bedrock AgentCore Code Interpreters. This allows creating a code interpreter with a privileged role attached, gaining that role's permissions.",
+          "attribution": {
+            "text": "pathfinding.cloud - BEDROCK-001 - iam:PassRole + bedrock-agentcore:CreateCodeInterpreter + bedrock-agentcore:StartCodeInterpreterSession + bedrock-agentcore:InvokeCodeInterpreter",
+            "link": "https://pathfinding.cloud/paths/bedrock-001"
+          },
+          "provider": "aws",
+          "parameters": [],
+          "outcome": {
+            "kind": "code_execution",
+            "label": "Code execution",
+            "partial": false
+          },
+          "result_summary": {
+            "status": "ok",
+            "has_data": false
+          }
+        }
+      },
+      {
+        "type": "attack-paths-scans",
+        "id": "aws-bedrock-privesc-invoke-code-interpreter",
+        "attributes": {
+          "name": "Bedrock Code Interpreter Session Hijacking (BEDROCK-002)",
+          "short_description": "Start a session on an existing Bedrock code interpreter to exfiltrate its privileged role credentials.",
+          "description": "Detect principals who can start sessions and invoke code on existing Bedrock AgentCore code interpreters. This allows executing arbitrary Python code within an interpreter that has a privileged role attached, gaining that role's credentials via the MicroVM Metadata Service without requiring iam:PassRole.",
+          "attribution": {
+            "text": "pathfinding.cloud - BEDROCK-002 - bedrock-agentcore:StartCodeInterpreterSession + bedrock-agentcore:InvokeCodeInterpreter",
+            "link": "https://pathfinding.cloud/paths/bedrock-002"
+          },
+          "provider": "aws",
+          "parameters": [],
+          "outcome": {
+            "kind": "code_execution",
+            "label": "Code execution",
+            "partial": false
+          },
+          "result_summary": {
+            "status": "ok",
+            "has_data": false
+          }
+        }
+      },
+      {
+        "type": "attack-paths-scans",
+        "id": "aws-braket-privesc-passrole-create-job",
+        "attributes": {
+          "name": "Amazon Braket Job Creation with Privileged Role (BRAKET-001)",
+          "short_description": "Create an Amazon Braket hybrid job with a privileged execution role to run arbitrary code as that role.",
+          "description": "Detect principals who can pass IAM roles and create Amazon Braket jobs. A Braket job runs a container with an attached execution role, so an actor can execute arbitrary code and obtain that role's credentials.",
+          "attribution": {
+            "text": "pathfinding.cloud - BRAKET-001 - iam:PassRole + braket:CreateJob",
+            "link": "https://pathfinding.cloud/paths/braket-001"
+          },
+          "provider": "aws",
+          "parameters": [],
+          "outcome": {
+            "kind": "code_execution",
+            "label": "Code execution",
+            "partial": false
+          },
+          "result_summary": {
+            "status": "ok",
+            "has_data": false
+          }
+        }
+      },
+      {
+        "type": "attack-paths-scans",
+        "id": "aws-cloudformation-privesc-passrole-create-stack",
+        "attributes": {
+          "name": "CloudFormation Stack Creation with Privileged Role (CLOUDFORMATION-001)",
+          "short_description": "Create a CloudFormation stack with a privileged role to provision arbitrary AWS resources.",
+          "description": "Detect principals who can pass IAM roles and create CloudFormation stacks. This allows launching a stack with a malicious template that executes with the passed role's permissions, enabling creation of resources like IAM users, Lambda functions, or EC2 instances controlled by the attacker.",
+          "attribution": {
+            "text": "pathfinding.cloud - CLOUDFORMATION-001 - iam:PassRole + cloudformation:CreateStack",
+            "link": "https://pathfinding.cloud/paths/cloudformation-001"
+          },
+          "provider": "aws",
+          "parameters": [],
+          "outcome": {
+            "kind": "privilege_escalation",
+            "label": "Privilege escalation",
+            "partial": false
+          },
+          "result_summary": {
+            "status": "ok",
+            "has_data": true
+          }
+        }
+      },
+      {
+        "type": "attack-paths-scans",
+        "id": "aws-cloudformation-privesc-update-stack",
+        "attributes": {
+          "name": "CloudFormation Stack Update for Role Access (CLOUDFORMATION-002)",
+          "short_description": "Update an existing CloudFormation stack to leverage its already-attached privileged service role.",
+          "description": "Detect principals who can update existing CloudFormation stacks. This allows modifying a stack's template to add new resources (such as IAM roles with admin access) that are created with the stack's already-attached service role permissions, without requiring iam:PassRole.",
+          "attribution": {
+            "text": "pathfinding.cloud - CLOUDFORMATION-002 - cloudformation:UpdateStack",
+            "link": "https://pathfinding.cloud/paths/cloudformation-002"
+          },
+          "provider": "aws",
+          "parameters": [],
+          "outcome": {
+            "kind": "privilege_escalation",
+            "label": "Privilege escalation",
+            "partial": false
+          },
+          "result_summary": {
+            "status": "ok",
+            "has_data": true
+          }
+        }
+      },
+      {
+        "type": "attack-paths-scans",
+        "id": "aws-cloudformation-privesc-passrole-create-stackset",
+        "attributes": {
+          "name": "CloudFormation StackSet Creation with Privileged Role (CLOUDFORMATION-003)",
+          "short_description": "Create a CloudFormation StackSet with a privileged execution role to provision arbitrary resources across accounts.",
+          "description": "Detect principals who can pass IAM roles, create CloudFormation StackSets, and deploy stack instances. This allows creating a StackSet with a malicious template and a privileged execution role, then deploying instances that create resources (such as IAM roles with admin access) using that role's permissions.",
+          "attribution": {
+            "text": "pathfinding.cloud - CLOUDFORMATION-003 - iam:PassRole + cloudformation:CreateStackSet + cloudformation:CreateStackInstances",
+            "link": "https://pathfinding.cloud/paths/cloudformation-003"
+          },
+          "provider": "aws",
+          "parameters": [],
+          "outcome": {
+            "kind": "privilege_escalation",
+            "label": "Privilege escalation",
+            "partial": false
+          },
+          "result_summary": {
+            "status": "ok",
+            "has_data": true
+          }
+        }
+      },
+      {
+        "type": "attack-paths-scans",
+        "id": "aws-cloudformation-privesc-passrole-update-stackset",
+        "attributes": {
+          "name": "CloudFormation StackSet Update with Privileged Role (CLOUDFORMATION-004)",
+          "short_description": "Update an existing CloudFormation StackSet to inject malicious resources using a privileged execution role.",
+          "description": "Detect principals who can pass IAM roles and update CloudFormation StackSets. This allows modifying an existing StackSet's template to add resources (such as IAM roles with admin access) that are provisioned by the StackSet's privileged execution role across target accounts.",
+          "attribution": {
+            "text": "pathfinding.cloud - CLOUDFORMATION-004 - iam:PassRole + cloudformation:UpdateStackSet",
+            "link": "https://pathfinding.cloud/paths/cloudformation-004"
+          },
+          "provider": "aws",
+          "parameters": [],
+          "outcome": {
+            "kind": "privilege_escalation",
+            "label": "Privilege escalation",
+            "partial": false
+          },
+          "result_summary": {
+            "status": "ok",
+            "has_data": true
+          }
+        }
+      },
+      {
+        "type": "attack-paths-scans",
+        "id": "aws-cloudformation-privesc-changeset",
+        "attributes": {
+          "name": "CloudFormation Change Set Privilege Escalation (CLOUDFORMATION-005)",
+          "short_description": "Create and execute a change set on an existing stack to leverage its privileged service role.",
+          "description": "Detect principals who can create and execute CloudFormation change sets. This allows modifying an existing stack's template through a staged change set, inheriting the stack's already-attached service role permissions to provision arbitrary resources without requiring iam:PassRole.",
+          "attribution": {
+            "text": "pathfinding.cloud - CLOUDFORMATION-005 - cloudformation:CreateChangeSet + cloudformation:ExecuteChangeSet",
+            "link": "https://pathfinding.cloud/paths/cloudformation-005"
+          },
+          "provider": "aws",
+          "parameters": [],
+          "outcome": {
+            "kind": "privilege_escalation",
+            "label": "Privilege escalation",
+            "partial": false
+          },
+          "result_summary": {
+            "status": "ok",
+            "has_data": true
+          }
+        }
+      },
+      {
+        "type": "attack-paths-scans",
+        "id": "aws-codebuild-privesc-passrole-create-project",
+        "attributes": {
+          "name": "CodeBuild Project Creation with Privileged Role (CODEBUILD-001)",
+          "short_description": "Create a CodeBuild project with a privileged role to execute arbitrary code via a malicious buildspec.",
+          "description": "Detect principals who can pass IAM roles, create CodeBuild projects, and start builds. This allows creating a project with a privileged role attached and executing arbitrary code through a malicious buildspec, gaining that role's permissions.",
+          "attribution": {
+            "text": "pathfinding.cloud - CODEBUILD-001 - iam:PassRole + codebuild:CreateProject + codebuild:StartBuild",
+            "link": "https://pathfinding.cloud/paths/codebuild-001"
+          },
+          "provider": "aws",
+          "parameters": [],
+          "outcome": {
+            "kind": "code_execution",
+            "label": "Code execution",
+            "partial": false
+          },
+          "result_summary": {
+            "status": "ok",
+            "has_data": false
+          }
+        }
+      },
+      {
+        "type": "attack-paths-scans",
+        "id": "aws-codebuild-privesc-start-build",
+        "attributes": {
+          "name": "CodeBuild Buildspec Override for Role Access (CODEBUILD-002)",
+          "short_description": "Start a build on an existing CodeBuild project with a buildspec override to execute code with its privileged role.",
+          "description": "Detect principals who can start builds on existing CodeBuild projects. This allows overriding the buildspec with malicious commands that execute with the project's already-attached service role permissions, without requiring iam:PassRole or codebuild:CreateProject.",
+          "attribution": {
+            "text": "pathfinding.cloud - CODEBUILD-002 - codebuild:StartBuild",
+            "link": "https://pathfinding.cloud/paths/codebuild-002"
+          },
+          "provider": "aws",
+          "parameters": [],
+          "outcome": {
+            "kind": "code_execution",
+            "label": "Code execution",
+            "partial": false
+          },
+          "result_summary": {
+            "status": "ok",
+            "has_data": false
+          }
+        }
+      },
+      {
+        "type": "attack-paths-scans",
+        "id": "aws-codebuild-privesc-start-build-batch",
+        "attributes": {
+          "name": "CodeBuild Batch Buildspec Override for Role Access (CODEBUILD-003)",
+          "short_description": "Start a batch build on an existing CodeBuild project with a buildspec override to execute code with its privileged role.",
+          "description": "Detect principals who can start batch builds on existing CodeBuild projects. This allows overriding the buildspec with malicious commands that execute with the project's already-attached service role permissions, without requiring iam:PassRole or codebuild:CreateProject.",
+          "attribution": {
+            "text": "pathfinding.cloud - CODEBUILD-003 - codebuild:StartBuildBatch",
+            "link": "https://pathfinding.cloud/paths/codebuild-003"
+          },
+          "provider": "aws",
+          "parameters": [],
+          "outcome": {
+            "kind": "code_execution",
+            "label": "Code execution",
+            "partial": false
+          },
+          "result_summary": {
+            "status": "ok",
+            "has_data": false
+          }
+        }
+      },
+      {
+        "type": "attack-paths-scans",
+        "id": "aws-codebuild-privesc-passrole-create-project-batch",
+        "attributes": {
+          "name": "CodeBuild Batch Project Creation with Privileged Role (CODEBUILD-004)",
+          "short_description": "Create a CodeBuild project configured for batch builds with a privileged role to execute arbitrary code via a malicious buildspec.",
+          "description": "Detect principals who can pass IAM roles, create CodeBuild projects, and start batch builds. This allows creating a project with a privileged role attached and executing arbitrary code through a malicious batch buildspec, gaining that role's permissions.",
+          "attribution": {
+            "text": "pathfinding.cloud - CODEBUILD-004 - iam:PassRole + codebuild:CreateProject + codebuild:StartBuildBatch",
+            "link": "https://pathfinding.cloud/paths/codebuild-004"
+          },
+          "provider": "aws",
+          "parameters": [],
+          "outcome": {
+            "kind": "code_execution",
+            "label": "Code execution",
+            "partial": false
+          },
+          "result_summary": {
+            "status": "ok",
+            "has_data": false
+          }
+        }
+      },
+      {
+        "type": "attack-paths-scans",
+        "id": "aws-codedeploy-privesc-create-deployment",
+        "attributes": {
+          "name": "CodeDeploy Deployment with Existing Instance Role (CODEDEPLOY-001)",
+          "short_description": "Create a CodeDeploy deployment on an existing application to run lifecycle hooks with the target instances' privileged EC2 role.",
+          "description": "Detect principals who can create CodeDeploy deployments. Using an existing application and deployment group bound to EC2 instances with a privileged instance-profile role, an actor can deploy a revision whose lifecycle hooks run on those instances as that role. The graph does not model which deployment group targets which instances, so this lists every role trusting the ec2.amazonaws.com service; each result needs manual review to confirm an existing application/deployment group actually uses the role.",
+          "attribution": {
+            "text": "pathfinding.cloud - CODEDEPLOY-001 - codedeploy:CreateDeployment + codedeploy:RegisterApplicationRevision",
+            "link": "https://pathfinding.cloud/paths/codedeploy-001"
+          },
+          "provider": "aws",
+          "parameters": [],
+          "outcome": {
+            "kind": "code_execution",
+            "label": "Code execution",
+            "partial": false
+          },
+          "result_summary": {
+            "status": "ok",
+            "has_data": false
+          }
+        }
+      },
+      {
+        "type": "attack-paths-scans",
+        "id": "aws-cognito-privesc-passrole-set-identity-pool-roles",
+        "attributes": {
+          "name": "Cognito Identity Pool Role Assignment with Privileged Role (COGNITOIDENTITY-001)",
+          "short_description": "Attach a privileged role to a Cognito identity pool and assume it through federated identity to gain its permissions.",
+          "description": "Detect principals who can pass IAM roles and set Cognito identity pool roles. An actor can point an identity pool at a privileged role and then obtain credentials for it through the identity pool's federated web-identity trust.",
+          "attribution": {
+            "text": "pathfinding.cloud - COGNITOIDENTITY-001 - iam:PassRole + cognito-identity:SetIdentityPoolRoles",
+            "link": "https://pathfinding.cloud/paths/cognitoidentity-001"
+          },
+          "provider": "aws",
+          "parameters": [],
+          "outcome": {
+            "kind": "privilege_escalation",
+            "label": "Privilege escalation",
+            "partial": false
+          },
+          "result_summary": {
+            "status": "ok",
+            "has_data": true
+          }
+        }
+      },
+      {
+        "type": "attack-paths-scans",
+        "id": "aws-datapipeline-privesc-passrole-create-pipeline",
+        "attributes": {
+          "name": "Data Pipeline Creation with Privileged Role (DATAPIPELINE-001)",
+          "short_description": "Create a Data Pipeline with a privileged role to execute arbitrary commands on provisioned infrastructure.",
+          "description": "Detect principals who can pass IAM roles, create Data Pipelines, define pipeline objects, and activate them. This allows creating a pipeline with a privileged role attached and executing arbitrary commands on the provisioned EC2 instances or EMR clusters, gaining that role's permissions.",
+          "attribution": {
+            "text": "pathfinding.cloud - DATAPIPELINE-001 - iam:PassRole + datapipeline:CreatePipeline + datapipeline:PutPipelineDefinition + datapipeline:ActivatePipeline",
+            "link": "https://pathfinding.cloud/paths/datapipeline-001"
+          },
+          "provider": "aws",
+          "parameters": [],
+          "outcome": {
+            "kind": "code_execution",
+            "label": "Code execution",
+            "partial": false
+          },
+          "result_summary": {
+            "status": "ok",
+            "has_data": false
+          }
+        }
+      },
+      {
+        "type": "attack-paths-scans",
+        "id": "aws-ec2-privesc-passrole-iam",
+        "attributes": {
+          "name": "EC2 Instance Launch with Privileged Role (EC2-001)",
+          "short_description": "Launch EC2 instances with privileged IAM roles to gain their permissions via IMDS.",
+          "description": "Detect principals who can launch EC2 instances with privileged IAM roles attached. This allows gaining the permissions of the passed role by accessing the EC2 instance metadata service.",
+          "attribution": {
+            "text": "pathfinding.cloud - EC2-001 - iam:PassRole + ec2:RunInstances",
+            "link": "https://pathfinding.cloud/paths/ec2-001"
+          },
+          "provider": "aws",
+          "parameters": [],
+          "outcome": {
+            "kind": "code_execution",
+            "label": "Code execution",
+            "partial": false
+          },
+          "result_summary": {
+            "status": "ok",
+            "has_data": false
+          }
+        }
+      },
+      {
+        "type": "attack-paths-scans",
+        "id": "aws-ec2-privesc-modify-instance-attribute",
+        "attributes": {
+          "name": "EC2 Role Hijacking via UserData Injection (EC2-002)",
+          "short_description": "Inject malicious scripts into EC2 instance userData to gain the attached role's permissions.",
+          "description": "Detect principals who can modify EC2 instance userData, stop, and start instances. This allows injecting malicious scripts that execute on instance restart, gaining the permissions of the instance's attached IAM role.",
+          "attribution": {
+            "text": "pathfinding.cloud - EC2-002 - ec2:ModifyInstanceAttribute + ec2:StopInstances + ec2:StartInstances",
+            "link": "https://pathfinding.cloud/paths/ec2-002"
+          },
+          "provider": "aws",
+          "parameters": [],
+          "outcome": {
+            "kind": "code_execution",
+            "label": "Code execution",
+            "partial": false
+          },
+          "result_summary": {
+            "status": "ok",
+            "has_data": false
+          }
+        }
+      },
+      {
+        "type": "attack-paths-scans",
+        "id": "aws-ec2-privesc-passrole-spot-instances",
+        "attributes": {
+          "name": "Spot Instance Launch with Privileged Role (EC2-003)",
+          "short_description": "Launch EC2 Spot Instances with privileged IAM roles to gain their permissions via IMDS.",
+          "description": "Detect principals who can pass IAM roles and request EC2 Spot Instances. This allows launching a spot instance with a privileged role attached, gaining that role's permissions via the instance metadata service.",
+          "attribution": {
+            "text": "pathfinding.cloud - EC2-003 - iam:PassRole + ec2:RequestSpotInstances",
+            "link": "https://pathfinding.cloud/paths/ec2-003"
+          },
+          "provider": "aws",
+          "parameters": [],
+          "outcome": {
+            "kind": "code_execution",
+            "label": "Code execution",
+            "partial": false
+          },
+          "result_summary": {
+            "status": "ok",
+            "has_data": false
+          }
+        }
+      },
+      {
+        "type": "attack-paths-scans",
+        "id": "aws-ec2-privesc-launch-template",
+        "attributes": {
+          "name": "Launch Template Poisoning for Role Access (EC2-004)",
+          "short_description": "Inject malicious userData into launch templates that reference privileged roles, no PassRole needed.",
+          "description": "Detect principals who can create new launch template versions and modify launch templates. This allows injecting malicious user data into existing templates that already reference privileged IAM roles, without requiring iam:PassRole permissions.",
+          "attribution": {
+            "text": "pathfinding.cloud - EC2-004 - ec2:CreateLaunchTemplateVersion + ec2:ModifyLaunchTemplate",
+            "link": "https://pathfinding.cloud/paths/ec2-004"
+          },
+          "provider": "aws",
+          "parameters": [],
+          "outcome": {
+            "kind": "code_execution",
+            "label": "Code execution",
+            "partial": false
+          },
+          "result_summary": {
+            "status": "ok",
+            "has_data": false
+          }
+        }
+      },
+      {
+        "type": "attack-paths-scans",
+        "id": "aws-ec2instanceconnect-privesc-send-ssh-public-key",
+        "attributes": {
+          "name": "EC2 Instance Connect SSH Access for Role Credentials (EC2INSTANCECONNECT-003)",
+          "short_description": "Push a temporary SSH key to an EC2 instance via Instance Connect to access its attached role credentials through IMDS.",
+          "description": "Detect principals who can send SSH public keys via EC2 Instance Connect. This allows establishing an SSH session on a running EC2 instance and retrieving the attached IAM role's temporary credentials from the Instance Metadata Service (IMDS), gaining that role's permissions.",
+          "attribution": {
+            "text": "pathfinding.cloud - EC2INSTANCECONNECT-003 - ec2-instance-connect:SendSSHPublicKey",
+            "link": "https://pathfinding.cloud/paths/ec2instanceconnect-003"
+          },
+          "provider": "aws",
+          "parameters": [],
+          "outcome": {
+            "kind": "code_execution",
+            "label": "Code execution",
+            "partial": false
+          },
+          "result_summary": {
+            "status": "ok",
+            "has_data": false
+          }
+        }
+      },
+      {
+        "type": "attack-paths-scans",
+        "id": "aws-ecs-privesc-passrole-create-service",
+        "attributes": {
+          "name": "ECS Service Creation with Privileged Role (ECS-001 - New Cluster)",
+          "short_description": "Create an ECS cluster and service with a privileged Fargate task role to execute arbitrary code.",
+          "description": "Detect principals who can pass IAM roles, create ECS clusters, register task definitions, and create services. This allows creating a Fargate task with a privileged role attached, gaining that role's permissions to execute arbitrary code via the container.",
+          "attribution": {
+            "text": "pathfinding.cloud - ECS-001 - iam:PassRole + ecs:CreateCluster + ecs:RegisterTaskDefinition + ecs:CreateService",
+            "link": "https://pathfinding.cloud/paths/ecs-001"
+          },
+          "provider": "aws",
+          "parameters": [],
+          "outcome": {
+            "kind": "code_execution",
+            "label": "Code execution",
+            "partial": false
+          },
+          "result_summary": {
+            "status": "ok",
+            "has_data": true
+          }
+        }
+      },
+      {
+        "type": "attack-paths-scans",
+        "id": "aws-ecs-privesc-passrole-run-task",
+        "attributes": {
+          "name": "ECS Task Execution with Privileged Role (ECS-002 - New Cluster)",
+          "short_description": "Create an ECS cluster and run a one-off Fargate task with a privileged role to execute arbitrary code.",
+          "description": "Detect principals who can pass IAM roles, create ECS clusters, register task definitions, and run tasks. This allows creating a Fargate task with a privileged role attached, gaining that role's permissions to execute arbitrary code via the container. Unlike ecs:CreateService, ecs:RunTask executes the task once without creating a persistent service.",
+          "attribution": {
+            "text": "pathfinding.cloud - ECS-002 - iam:PassRole + ecs:CreateCluster + ecs:RegisterTaskDefinition + ecs:RunTask",
+            "link": "https://pathfinding.cloud/paths/ecs-002"
+          },
+          "provider": "aws",
+          "parameters": [],
+          "outcome": {
+            "kind": "code_execution",
+            "label": "Code execution",
+            "partial": false
+          },
+          "result_summary": {
+            "status": "ok",
+            "has_data": true
+          }
+        }
+      },
+      {
+        "type": "attack-paths-scans",
+        "id": "aws-ecs-privesc-passrole-create-service-existing-cluster",
+        "attributes": {
+          "name": "ECS Service Creation with Privileged Role (ECS-003 - Existing Cluster)",
+          "short_description": "Deploy a Fargate service with a privileged role on an existing ECS cluster.",
+          "description": "Detect principals who can pass IAM roles, register ECS task definitions, and create services on existing clusters. Unlike ECS-001, this does not require ecs:CreateCluster since it targets clusters that already exist. The attacker registers a task definition with a privileged role and launches it as a Fargate service, gaining that role's permissions.",
+          "attribution": {
+            "text": "pathfinding.cloud - ECS-003 - iam:PassRole + ecs:RegisterTaskDefinition + ecs:CreateService",
+            "link": "https://pathfinding.cloud/paths/ecs-003"
+          },
+          "provider": "aws",
+          "parameters": [],
+          "outcome": {
+            "kind": "code_execution",
+            "label": "Code execution",
+            "partial": false
+          },
+          "result_summary": {
+            "status": "ok",
+            "has_data": true
+          }
+        }
+      },
+      {
+        "type": "attack-paths-scans",
+        "id": "aws-ecs-privesc-passrole-run-task-existing-cluster",
+        "attributes": {
+          "name": "ECS Task Execution with Privileged Role (ECS-004 - Existing Cluster)",
+          "short_description": "Run a one-off Fargate task with a privileged role on an existing ECS cluster.",
+          "description": "Detect principals who can pass IAM roles, register ECS task definitions, and run tasks on existing clusters. Unlike ECS-002, this does not require ecs:CreateCluster since it targets clusters that already exist. The attacker registers a task definition with a privileged role and runs it as a one-off Fargate task, gaining that role's permissions.",
+          "attribution": {
+            "text": "pathfinding.cloud - ECS-004 - iam:PassRole + ecs:RegisterTaskDefinition + ecs:RunTask",
+            "link": "https://pathfinding.cloud/paths/ecs-004"
+          },
+          "provider": "aws",
+          "parameters": [],
+          "outcome": {
+            "kind": "code_execution",
+            "label": "Code execution",
+            "partial": false
+          },
+          "result_summary": {
+            "status": "ok",
+            "has_data": true
+          }
+        }
+      },
+      {
+        "type": "attack-paths-scans",
+        "id": "aws-ecs-privesc-passrole-start-task-existing-cluster",
+        "attributes": {
+          "name": "ECS Task Start with Privileged Role on EC2 (ECS-005 - Existing Cluster)",
+          "short_description": "Register a task definition with a privileged role and start it on an EC2 container instance to execute arbitrary code.",
+          "description": "Detect principals who can pass IAM roles, register ECS task definitions, and start tasks on existing EC2 container instances. Unlike ecs:RunTask which works with both EC2 and Fargate, ecs:StartTask is specific to EC2 launch types and requires specifying an existing container instance ARN. The attacker registers a task definition with a privileged role and starts it on a container instance, gaining that role's permissions.",
+          "attribution": {
+            "text": "pathfinding.cloud - ECS-005 - iam:PassRole + ecs:RegisterTaskDefinition + ecs:StartTask",
+            "link": "https://pathfinding.cloud/paths/ecs-005"
+          },
+          "provider": "aws",
+          "parameters": [],
+          "outcome": {
+            "kind": "code_execution",
+            "label": "Code execution",
+            "partial": false
+          },
+          "result_summary": {
+            "status": "ok",
+            "has_data": true
+          }
+        }
+      },
+      {
+        "type": "attack-paths-scans",
+        "id": "aws-ecs-privesc-execute-command",
+        "attributes": {
+          "name": "ECS Exec Container Hijacking for Role Credentials (ECS-006)",
+          "short_description": "Shell into a running ECS container via ECS Exec to steal the attached task role's credentials.",
+          "description": "Detect principals who can execute commands in running ECS containers and describe tasks. This allows establishing an interactive shell session in a container where ECS Exec is enabled, then retrieving the task role's temporary credentials from the container metadata service, without requiring iam:PassRole.",
+          "attribution": {
+            "text": "pathfinding.cloud - ECS-006 - ecs:ExecuteCommand + ecs:DescribeTasks",
+            "link": "https://pathfinding.cloud/paths/ecs-006"
+          },
+          "provider": "aws",
+          "parameters": [],
+          "outcome": {
+            "kind": "code_execution",
+            "label": "Code execution",
+            "partial": false
+          },
+          "result_summary": {
+            "status": "ok",
+            "has_data": true
+          }
+        }
+      },
+      {
+        "type": "attack-paths-scans",
+        "id": "aws-ecs-privesc-passrole-start-existing-task",
+        "attributes": {
+          "name": "ECS Existing Task Launch with Privileged Role (ECS-009)",
+          "short_description": "Start an existing ECS task definition that has a privileged task role to run arbitrary commands as that role.",
+          "description": "Detect principals who can pass IAM roles and start ECS tasks. Using an existing task definition bound to a privileged task role, an actor can start the task and gain that role's permissions without registering a new definition.",
+          "attribution": {
+            "text": "pathfinding.cloud - ECS-009 - iam:PassRole + ecs:StartTask",
+            "link": "https://pathfinding.cloud/paths/ecs-009"
+          },
+          "provider": "aws",
+          "parameters": [],
+          "outcome": {
+            "kind": "code_execution",
+            "label": "Code execution",
+            "partial": false
+          },
+          "result_summary": {
+            "status": "ok",
+            "has_data": true
+          }
+        }
+      },
+      {
+        "type": "attack-paths-scans",
+        "id": "aws-emr-privesc-passrole-run-job-flow",
+        "attributes": {
+          "name": "EMR Cluster Launch with Privileged Role (EMR-001)",
+          "short_description": "Launch an EMR cluster with a privileged EC2 instance (JobFlow) role to execute steps that use that role's permissions.",
+          "description": "Detect principals who can pass IAM roles and run EMR job flows. An actor can launch a cluster with a privileged EC2 instance (JobFlow) role and run steps that act with that role's permissions.",
+          "attribution": {
+            "text": "pathfinding.cloud - EMR-001 - iam:PassRole + elasticmapreduce:RunJobFlow",
+            "link": "https://pathfinding.cloud/paths/emr-001"
+          },
+          "provider": "aws",
+          "parameters": [],
+          "outcome": {
+            "kind": "code_execution",
+            "label": "Code execution",
+            "partial": false
+          },
+          "result_summary": {
+            "status": "ok",
+            "has_data": false
+          }
+        }
+      },
+      {
+        "type": "attack-paths-scans",
+        "id": "aws-emrserverless-privesc-passrole-start-job",
+        "attributes": {
+          "name": "EMR Serverless Job Execution with Privileged Role (EMRSERVERLESS-001)",
+          "short_description": "Create an EMR Serverless application and run a job with a privileged runtime role to gain its permissions.",
+          "description": "Detect principals who can pass IAM roles, create EMR Serverless applications, and start job runs. An actor can run a job with a privileged runtime role and execute arbitrary code as that role.",
+          "attribution": {
+            "text": "pathfinding.cloud - EMRSERVERLESS-001 - iam:PassRole + emr-serverless:CreateApplication + emr-serverless:StartJobRun",
+            "link": "https://pathfinding.cloud/paths/emrserverless-001"
+          },
+          "provider": "aws",
+          "parameters": [],
+          "outcome": {
+            "kind": "code_execution",
+            "label": "Code execution",
+            "partial": false
+          },
+          "result_summary": {
+            "status": "ok",
+            "has_data": false
+          }
+        }
+      },
+      {
+        "type": "attack-paths-scans",
+        "id": "aws-gamelift-privesc-passrole-create-fleet",
+        "attributes": {
+          "name": "GameLift Fleet Creation with Privileged Role (GAMELIFT-001)",
+          "short_description": "Create a GameLift build and fleet with a privileged instance role to run arbitrary code as that role.",
+          "description": "Detect principals who can pass IAM roles, upload a GameLift build, and create a fleet. The fleet instances run the build with an attached privileged role, allowing arbitrary code execution as that role.",
+          "attribution": {
+            "text": "pathfinding.cloud - GAMELIFT-001 - iam:PassRole + gamelift:CreateBuild + gamelift:RequestUploadCredentials + gamelift:CreateFleet",
+            "link": "https://pathfinding.cloud/paths/gamelift-001"
+          },
+          "provider": "aws",
+          "parameters": [],
+          "outcome": {
+            "kind": "code_execution",
+            "label": "Code execution",
+            "partial": false
+          },
+          "result_summary": {
+            "status": "ok",
+            "has_data": false
+          }
+        }
+      },
+      {
+        "type": "attack-paths-scans",
+        "id": "aws-glue-privesc-passrole-dev-endpoint",
+        "attributes": {
+          "name": "Glue Dev Endpoint with Privileged Role (GLUE-001)",
+          "short_description": "Create a Glue development endpoint with a privileged role attached to gain its permissions.",
+          "description": "Detect principals who can pass IAM roles and create Glue development endpoints. This allows creating a dev endpoint with a privileged role attached, gaining that role's permissions.",
+          "attribution": {
+            "text": "pathfinding.cloud - GLUE-001 - iam:PassRole + glue:CreateDevEndpoint",
+            "link": "https://pathfinding.cloud/paths/glue-001"
+          },
+          "provider": "aws",
+          "parameters": [],
+          "outcome": {
+            "kind": "code_execution",
+            "label": "Code execution",
+            "partial": false
+          },
+          "result_summary": {
+            "status": "ok",
+            "has_data": false
+          }
+        }
+      },
+      {
+        "type": "attack-paths-scans",
+        "id": "aws-glue-privesc-update-dev-endpoint",
+        "attributes": {
+          "name": "Glue Dev Endpoint SSH Hijacking via Update (GLUE-002)",
+          "short_description": "Update an existing Glue development endpoint to inject an SSH public key and access its attached role credentials.",
+          "description": "Detect principals who can update Glue development endpoints. This allows adding an attacker-controlled SSH public key to an existing dev endpoint that already has a privileged role attached, then SSHing into it to steal the role's temporary credentials without requiring iam:PassRole.",
+          "attribution": {
+            "text": "pathfinding.cloud - GLUE-002 - glue:UpdateDevEndpoint",
+            "link": "https://pathfinding.cloud/paths/glue-002"
+          },
+          "provider": "aws",
+          "parameters": [],
+          "outcome": {
+            "kind": "code_execution",
+            "label": "Code execution",
+            "partial": false
+          },
+          "result_summary": {
+            "status": "ok",
+            "has_data": false
+          }
+        }
+      },
+      {
+        "type": "attack-paths-scans",
+        "id": "aws-glue-privesc-passrole-create-job",
+        "attributes": {
+          "name": "Glue Job Creation with Privileged Role (GLUE-003)",
+          "short_description": "Create a Glue job with a privileged role and start it to execute arbitrary code with that role's permissions.",
+          "description": "Detect principals who can pass IAM roles, create Glue jobs, and start job runs. This allows creating a Python shell job with a privileged role attached and executing arbitrary code that modifies IAM permissions, a cost-effective alternative to Glue development endpoints.",
+          "attribution": {
+            "text": "pathfinding.cloud - GLUE-003 - iam:PassRole + glue:CreateJob + glue:StartJobRun",
+            "link": "https://pathfinding.cloud/paths/glue-003"
+          },
+          "provider": "aws",
+          "parameters": [],
+          "outcome": {
+            "kind": "code_execution",
+            "label": "Code execution",
+            "partial": false
+          },
+          "result_summary": {
+            "status": "ok",
+            "has_data": false
+          }
+        }
+      },
+      {
+        "type": "attack-paths-scans",
+        "id": "aws-glue-privesc-passrole-create-job-trigger",
+        "attributes": {
+          "name": "Glue Job Creation with Scheduled Trigger and Privileged Role (GLUE-004)",
+          "short_description": "Create a Glue job with a privileged role and a scheduled trigger to persistently execute arbitrary code.",
+          "description": "Detect principals who can pass IAM roles, create Glue jobs, and create triggers with automatic activation. Unlike manual execution via StartJobRun, this creates a persistent attack by scheduling the job to run repeatedly, making it harder to detect and remediate.",
+          "attribution": {
+            "text": "pathfinding.cloud - GLUE-004 - iam:PassRole + glue:CreateJob + glue:CreateTrigger",
+            "link": "https://pathfinding.cloud/paths/glue-004"
+          },
+          "provider": "aws",
+          "parameters": [],
+          "outcome": {
+            "kind": "code_execution",
+            "label": "Code execution",
+            "partial": false
+          },
+          "result_summary": {
+            "status": "ok",
+            "has_data": false
+          }
+        }
+      },
+      {
+        "type": "attack-paths-scans",
+        "id": "aws-glue-privesc-passrole-update-job",
+        "attributes": {
+          "name": "Glue Job Hijacking via Update with Privileged Role (GLUE-005)",
+          "short_description": "Update an existing Glue job to attach a privileged role and inject malicious code, then start it to gain that role's permissions.",
+          "description": "Detect principals who can pass IAM roles, update existing Glue jobs, and start job runs. This allows modifying an existing job's role and script to execute arbitrary code with elevated privileges, a stealthier variant of job creation since it reuses existing infrastructure rather than creating new resources.",
+          "attribution": {
+            "text": "pathfinding.cloud - GLUE-005 - iam:PassRole + glue:UpdateJob + glue:StartJobRun",
+            "link": "https://pathfinding.cloud/paths/glue-005"
+          },
+          "provider": "aws",
+          "parameters": [],
+          "outcome": {
+            "kind": "code_execution",
+            "label": "Code execution",
+            "partial": false
+          },
+          "result_summary": {
+            "status": "ok",
+            "has_data": false
+          }
+        }
+      },
+      {
+        "type": "attack-paths-scans",
+        "id": "aws-glue-privesc-passrole-update-job-trigger",
+        "attributes": {
+          "name": "Glue Job Hijacking with Scheduled Trigger and Privileged Role (GLUE-006)",
+          "short_description": "Update an existing Glue job to attach a privileged role and inject malicious code, then create a scheduled trigger for persistent automated execution.",
+          "description": "Detect principals who can pass IAM roles, update existing Glue jobs, and create triggers with automatic activation. This combines the stealth of modifying existing infrastructure with the persistence of scheduled automation, creating a recurring backdoor that re-executes even after remediation attempts.",
+          "attribution": {
+            "text": "pathfinding.cloud - GLUE-006 - iam:PassRole + glue:UpdateJob + glue:CreateTrigger",
+            "link": "https://pathfinding.cloud/paths/glue-006"
+          },
+          "provider": "aws",
+          "parameters": [],
+          "outcome": {
+            "kind": "code_execution",
+            "label": "Code execution",
+            "partial": false
+          },
+          "result_summary": {
+            "status": "ok",
+            "has_data": false
+          }
+        }
+      },
+      {
+        "type": "attack-paths-scans",
+        "id": "aws-glue-privesc-passrole-create-session",
+        "attributes": {
+          "name": "Glue Interactive Session with Privileged Role (GLUE-007)",
+          "short_description": "Create a Glue interactive session with a privileged role and run statements that execute as that role.",
+          "description": "Detect principals who can pass IAM roles, create Glue interactive sessions, and run statements. An actor can open a session bound to a privileged role and run arbitrary code as that role.",
+          "attribution": {
+            "text": "pathfinding.cloud - GLUE-007 - iam:PassRole + glue:CreateSession + glue:RunStatement",
+            "link": "https://pathfinding.cloud/paths/glue-007"
+          },
+          "provider": "aws",
+          "parameters": [],
+          "outcome": {
+            "kind": "code_execution",
+            "label": "Code execution",
+            "partial": false
+          },
+          "result_summary": {
+            "status": "ok",
+            "has_data": false
+          }
+        }
+      },
+      {
+        "type": "attack-paths-scans",
+        "id": "aws-iam-privesc-create-policy-version",
+        "attributes": {
+          "name": "Policy Version Override for Self-Escalation (IAM-001)",
+          "short_description": "Create a new version of an attached policy with administrative permissions, instantly escalating the principal's own privileges.",
+          "description": "Detect principals who can create new policy versions. If a customer-managed policy is already attached to a principal and that principal has iam:CreatePolicyVersion on that policy, they can replace its contents with a fully permissive policy and set it as the default, gaining immediate administrative access.",
+          "attribution": {
+            "text": "pathfinding.cloud - IAM-001 - iam:CreatePolicyVersion",
+            "link": "https://pathfinding.cloud/paths/iam-001"
+          },
+          "provider": "aws",
+          "parameters": [],
+          "outcome": {
+            "kind": "privilege_escalation",
+            "label": "Privilege escalation",
+            "partial": false
+          },
+          "result_summary": {
+            "status": "ok",
+            "has_data": false
+          }
+        }
+      },
+      {
+        "type": "attack-paths-scans",
+        "id": "aws-iam-privesc-create-access-key",
+        "attributes": {
+          "name": "Access Key Creation for Lateral Movement (IAM-002)",
+          "short_description": "Create access keys for other IAM users to gain their permissions and move laterally across the account.",
+          "description": "Detect principals who can create access keys for other IAM users. This allows generating new credentials for any target user within the resource scope, immediately gaining that user's permissions without needing their password or existing keys.",
+          "attribution": {
+            "text": "pathfinding.cloud - IAM-002 - iam:CreateAccessKey",
+            "link": "https://pathfinding.cloud/paths/iam-002"
+          },
+          "provider": "aws",
+          "parameters": [],
+          "outcome": {
+            "kind": "privilege_escalation",
+            "label": "Privilege escalation",
+            "partial": false
+          },
+          "result_summary": {
+            "status": "ok",
+            "has_data": true
+          }
+        }
+      },
+      {
+        "type": "attack-paths-scans",
+        "id": "aws-iam-privesc-delete-create-access-key",
+        "attributes": {
+          "name": "Access Key Rotation Attack for Lateral Movement (IAM-003)",
+          "short_description": "Delete and recreate access keys for other IAM users to bypass the two-key limit and gain their permissions.",
+          "description": "Detect principals who can both delete and create access keys for other IAM users. This variation of IAM-002 handles the scenario where a target user already has the maximum of two access keys by first deleting one, then creating a replacement under the attacker's control.",
+          "attribution": {
+            "text": "pathfinding.cloud - IAM-003 - iam:CreateAccessKey + iam:DeleteAccessKey",
+            "link": "https://pathfinding.cloud/paths/iam-003"
+          },
+          "provider": "aws",
+          "parameters": [],
+          "outcome": {
+            "kind": "privilege_escalation",
+            "label": "Privilege escalation",
+            "partial": false
+          },
+          "result_summary": {
+            "status": "ok",
+            "has_data": true
+          }
+        }
+      },
+      {
+        "type": "attack-paths-scans",
+        "id": "aws-iam-privesc-create-login-profile",
+        "attributes": {
+          "name": "Console Login Profile Creation for Lateral Movement (IAM-004)",
+          "short_description": "Create console login profiles for other IAM users to access the AWS Console with their permissions.",
+          "description": "Detect principals who can create console login profiles for other IAM users. By setting a known password on a target user that lacks a login profile, the attacker gains AWS Console access with that user's permissions without needing their existing credentials.",
+          "attribution": {
+            "text": "pathfinding.cloud - IAM-004 - iam:CreateLoginProfile",
+            "link": "https://pathfinding.cloud/paths/iam-004"
+          },
+          "provider": "aws",
+          "parameters": [],
+          "outcome": {
+            "kind": "privilege_escalation",
+            "label": "Privilege escalation",
+            "partial": false
+          },
+          "result_summary": {
+            "status": "ok",
+            "has_data": true
+          }
+        }
+      },
+      {
+        "type": "attack-paths-scans",
+        "id": "aws-iam-privesc-put-role-policy",
+        "attributes": {
+          "name": "Inline Policy Injection for Self-Escalation (IAM-005)",
+          "short_description": "Attach an inline policy with administrative permissions to your own role, instantly escalating privileges.",
+          "description": "Detect roles that can use iam:PutRolePolicy on themselves. A role with this permission can attach an inline policy granting any permissions, including full administrative access, without needing to modify or assume any other resource.",
+          "attribution": {
+            "text": "pathfinding.cloud - IAM-005 - iam:PutRolePolicy",
+            "link": "https://pathfinding.cloud/paths/iam-005"
+          },
+          "provider": "aws",
+          "parameters": [],
+          "outcome": {
+            "kind": "privilege_escalation",
+            "label": "Privilege escalation",
+            "partial": false
+          },
+          "result_summary": {
+            "status": "ok",
+            "has_data": true
+          }
+        }
+      },
+      {
+        "type": "attack-paths-scans",
+        "id": "aws-iam-privesc-update-login-profile",
+        "attributes": {
+          "name": "Console Password Override for Lateral Movement (IAM-006)",
+          "short_description": "Change the console password of other IAM users to log in as them and gain their permissions.",
+          "description": "Detect principals who can update console login profiles for other IAM users. By resetting a target user's password, the attacker gains AWS Console access with that user's permissions. Unlike IAM-004, this targets users who already have a login profile configured.",
+          "attribution": {
+            "text": "pathfinding.cloud - IAM-006 - iam:UpdateLoginProfile",
+            "link": "https://pathfinding.cloud/paths/iam-006"
+          },
+          "provider": "aws",
+          "parameters": [],
+          "outcome": {
+            "kind": "privilege_escalation",
+            "label": "Privilege escalation",
+            "partial": false
+          },
+          "result_summary": {
+            "status": "ok",
+            "has_data": true
+          }
+        }
+      },
+      {
+        "type": "attack-paths-scans",
+        "id": "aws-iam-privesc-put-user-policy",
+        "attributes": {
+          "name": "Inline Policy Injection on User for Self-Escalation (IAM-007)",
+          "short_description": "Attach an inline policy with administrative permissions to your own IAM user, instantly escalating privileges.",
+          "description": "Detect IAM users that can use iam:PutUserPolicy on themselves. A user with this permission can attach an inline policy granting any permissions, including full administrative access, without needing to modify or assume any other resource. This is the user equivalent of IAM-005 (PutRolePolicy).",
+          "attribution": {
+            "text": "pathfinding.cloud - IAM-007 - iam:PutUserPolicy",
+            "link": "https://pathfinding.cloud/paths/iam-007"
+          },
+          "provider": "aws",
+          "parameters": [],
+          "outcome": {
+            "kind": "privilege_escalation",
+            "label": "Privilege escalation",
+            "partial": false
+          },
+          "result_summary": {
+            "status": "ok",
+            "has_data": true
+          }
+        }
+      },
+      {
+        "type": "attack-paths-scans",
+        "id": "aws-iam-privesc-attach-user-policy",
+        "attributes": {
+          "name": "Managed Policy Attachment on User for Self-Escalation (IAM-008)",
+          "short_description": "Attach existing managed policies with administrative permissions to your own IAM user, instantly escalating privileges.",
+          "description": "Detect IAM users that can use iam:AttachUserPolicy on themselves. A user with this permission can attach any existing managed policy, including AdministratorAccess, to themselves without needing to modify or assume any other resource. Unlike IAM-007 (PutUserPolicy), this requires an existing managed policy with elevated permissions.",
+          "attribution": {
+            "text": "pathfinding.cloud - IAM-008 - iam:AttachUserPolicy",
+            "link": "https://pathfinding.cloud/paths/iam-008"
+          },
+          "provider": "aws",
+          "parameters": [],
+          "outcome": {
+            "kind": "privilege_escalation",
+            "label": "Privilege escalation",
+            "partial": false
+          },
+          "result_summary": {
+            "status": "ok",
+            "has_data": true
+          }
+        }
+      },
+      {
+        "type": "attack-paths-scans",
+        "id": "aws-iam-privesc-attach-role-policy",
+        "attributes": {
+          "name": "Managed Policy Attachment on Role for Self-Escalation (IAM-009)",
+          "short_description": "Attach existing managed policies with administrative permissions to your own IAM role, instantly escalating privileges.",
+          "description": "Detect IAM roles that can use iam:AttachRolePolicy on themselves. A role with this permission can attach any existing managed policy, including AdministratorAccess, to itself without needing to modify or assume any other resource. Unlike IAM-005 (PutRolePolicy), this requires an existing managed policy with elevated permissions.",
+          "attribution": {
+            "text": "pathfinding.cloud - IAM-009 - iam:AttachRolePolicy",
+            "link": "https://pathfinding.cloud/paths/iam-009"
+          },
+          "provider": "aws",
+          "parameters": [],
+          "outcome": {
+            "kind": "privilege_escalation",
+            "label": "Privilege escalation",
+            "partial": false
+          },
+          "result_summary": {
+            "status": "ok",
+            "has_data": true
+          }
+        }
+      },
+      {
+        "type": "attack-paths-scans",
+        "id": "aws-iam-privesc-attach-group-policy",
+        "attributes": {
+          "name": "Managed Policy Attachment on Group for Self-Escalation (IAM-010)",
+          "short_description": "Attach existing managed policies with administrative permissions to a group you belong to, escalating privileges for all group members.",
+          "description": "Detect IAM users that can use iam:AttachGroupPolicy on a group they are a member of. A user with this permission can attach any existing managed policy, including AdministratorAccess, to a group they belong to, immediately escalating privileges for all group members.",
+          "attribution": {
+            "text": "pathfinding.cloud - IAM-010 - iam:AttachGroupPolicy",
+            "link": "https://pathfinding.cloud/paths/iam-010"
+          },
+          "provider": "aws",
+          "parameters": [],
+          "outcome": {
+            "kind": "privilege_escalation",
+            "label": "Privilege escalation",
+            "partial": false
+          },
+          "result_summary": {
+            "status": "ok",
+            "has_data": false
+          }
+        }
+      },
+      {
+        "type": "attack-paths-scans",
+        "id": "aws-iam-privesc-put-group-policy",
+        "attributes": {
+          "name": "Inline Policy Injection on Group for Self-Escalation (IAM-011)",
+          "short_description": "Attach an inline policy with administrative permissions to a group you belong to, escalating privileges for all group members.",
+          "description": "Detect IAM users that can use iam:PutGroupPolicy on a group they are a member of. A user with this permission can attach an inline policy granting any permissions to a group they belong to, immediately escalating privileges for all group members. Unlike IAM-010, this does not require an existing managed policy.",
+          "attribution": {
+            "text": "pathfinding.cloud - IAM-011 - iam:PutGroupPolicy",
+            "link": "https://pathfinding.cloud/paths/iam-011"
+          },
+          "provider": "aws",
+          "parameters": [],
+          "outcome": {
+            "kind": "privilege_escalation",
+            "label": "Privilege escalation",
+            "partial": false
+          },
+          "result_summary": {
+            "status": "ok",
+            "has_data": false
+          }
+        }
+      },
+      {
+        "type": "attack-paths-scans",
+        "id": "aws-iam-privesc-update-assume-role-policy",
+        "attributes": {
+          "name": "Trust Policy Hijacking for Role Assumption (IAM-012)",
+          "short_description": "Modify a role's trust policy to allow yourself to assume it, gaining the role's permissions.",
+          "description": "Detect principals who can update the assume role policy (trust policy) of other IAM roles. By modifying a target role's trust policy to trust the attacker's principal, the attacker can then assume the role and gain all its permissions, including potential administrative access.",
+          "attribution": {
+            "text": "pathfinding.cloud - IAM-012 - iam:UpdateAssumeRolePolicy",
+            "link": "https://pathfinding.cloud/paths/iam-012"
+          },
+          "provider": "aws",
+          "parameters": [],
+          "outcome": {
+            "kind": "privilege_escalation",
+            "label": "Privilege escalation",
+            "partial": false
+          },
+          "result_summary": {
+            "status": "ok",
+            "has_data": true
+          }
+        }
+      },
+      {
+        "type": "attack-paths-scans",
+        "id": "aws-iam-privesc-add-user-to-group",
+        "attributes": {
+          "name": "Group Membership Hijacking for Privilege Escalation (IAM-013)",
+          "short_description": "Add yourself to a privileged IAM group to inherit its permissions, gaining access to all policies attached to the group.",
+          "description": "Detect principals who can add users to IAM groups. By adding themselves to a group with elevated permissions such as AdministratorAccess, the attacker immediately inherits all policies attached to that group. The level of access gained depends on the permissions of the target group.",
+          "attribution": {
+            "text": "pathfinding.cloud - IAM-013 - iam:AddUserToGroup",
+            "link": "https://pathfinding.cloud/paths/iam-013"
+          },
+          "provider": "aws",
+          "parameters": [],
+          "outcome": {
+            "kind": "privilege_escalation",
+            "label": "Privilege escalation",
+            "partial": false
+          },
+          "result_summary": {
+            "status": "ok",
+            "has_data": false
+          }
+        }
+      },
+      {
+        "type": "attack-paths-scans",
+        "id": "aws-iam-privesc-attach-role-policy-assume-role",
+        "attributes": {
+          "name": "Managed Policy Attachment with Role Assumption for Lateral Movement (IAM-014)",
+          "short_description": "Attach administrative managed policies to another role you can assume, then assume it to gain elevated privileges.",
+          "description": "Detect principals who can attach managed policies to a different IAM role and also assume that role. By attaching AdministratorAccess to a target role and then assuming it, the attacker gains full administrative access. This is a variation of IAM-009 for lateral movement where the principal targets another assumable role instead of their own.",
+          "attribution": {
+            "text": "pathfinding.cloud - IAM-014 - iam:AttachRolePolicy + sts:AssumeRole",
+            "link": "https://pathfinding.cloud/paths/iam-014"
+          },
+          "provider": "aws",
+          "parameters": [],
+          "outcome": {
+            "kind": "privilege_escalation",
+            "label": "Privilege escalation",
+            "partial": false
+          },
+          "result_summary": {
+            "status": "ok",
+            "has_data": false
+          }
+        }
+      },
+      {
+        "type": "attack-paths-scans",
+        "id": "aws-iam-privesc-attach-user-policy-create-access-key",
+        "attributes": {
+          "name": "Managed Policy Attachment with Access Key Creation for Lateral Movement (IAM-015)",
+          "short_description": "Attach administrative managed policies to another IAM user and create access keys for them to gain programmatic access with elevated privileges.",
+          "description": "Detect principals who can attach managed policies to another IAM user and also create access keys for that user. By attaching AdministratorAccess to a target user and creating access keys, the attacker gains programmatic access with the target user's elevated permissions. This combines IAM-008 (AttachUserPolicy) with IAM-002 (CreateAccessKey) for lateral movement.",
+          "attribution": {
+            "text": "pathfinding.cloud - IAM-015 - iam:AttachUserPolicy + iam:CreateAccessKey",
+            "link": "https://pathfinding.cloud/paths/iam-015"
+          },
+          "provider": "aws",
+          "parameters": [],
+          "outcome": {
+            "kind": "privilege_escalation",
+            "label": "Privilege escalation",
+            "partial": false
+          },
+          "result_summary": {
+            "status": "ok",
+            "has_data": true
+          }
+        }
+      },
+      {
+        "type": "attack-paths-scans",
+        "id": "aws-iam-privesc-create-policy-version-assume-role",
+        "attributes": {
+          "name": "Policy Version Override with Role Assumption for Lateral Movement (IAM-016)",
+          "short_description": "Create a new version of a customer-managed policy attached to another role with administrative permissions, then assume that role to gain elevated access.",
+          "description": "Detect principals who can create new versions of customer-managed policies attached to other roles and also assume those roles. By creating a new policy version with administrative permissions on a policy attached to a target role, then assuming that role, the attacker gains full administrative access. This is a variation of IAM-001 for lateral movement where the modified policy is attached to an assumable role rather than the attacker's own principal.",
+          "attribution": {
+            "text": "pathfinding.cloud - IAM-016 - iam:CreatePolicyVersion + sts:AssumeRole",
+            "link": "https://pathfinding.cloud/paths/iam-016"
+          },
+          "provider": "aws",
+          "parameters": [],
+          "outcome": {
+            "kind": "privilege_escalation",
+            "label": "Privilege escalation",
+            "partial": false
+          },
+          "result_summary": {
+            "status": "ok",
+            "has_data": false
+          }
+        }
+      },
+      {
+        "type": "attack-paths-scans",
+        "id": "aws-iam-privesc-put-role-policy-assume-role",
+        "attributes": {
+          "name": "Inline Policy Injection with Role Assumption for Lateral Movement (IAM-017)",
+          "short_description": "Attach an inline policy with administrative permissions to another role you can assume, then assume it to gain elevated privileges.",
+          "description": "Detect principals who can add inline policies to a different IAM role and also assume that role. By adding an inline policy granting administrative permissions to a target role and then assuming it, the attacker gains full administrative access. This is a variation of IAM-005 for lateral movement where the principal targets another assumable role instead of their own.",
+          "attribution": {
+            "text": "pathfinding.cloud - IAM-017 - iam:PutRolePolicy + sts:AssumeRole",
+            "link": "https://pathfinding.cloud/paths/iam-017"
+          },
+          "provider": "aws",
+          "parameters": [],
+          "outcome": {
+            "kind": "privilege_escalation",
+            "label": "Privilege escalation",
+            "partial": false
+          },
+          "result_summary": {
+            "status": "ok",
+            "has_data": false
+          }
+        }
+      },
+      {
+        "type": "attack-paths-scans",
+        "id": "aws-iam-privesc-put-user-policy-create-access-key",
+        "attributes": {
+          "name": "Inline Policy Injection with Access Key Creation for Lateral Movement (IAM-018)",
+          "short_description": "Attach an inline policy with administrative permissions to another IAM user and create access keys for them to gain programmatic access with elevated privileges.",
+          "description": "Detect principals who can add inline policies to another IAM user and also create access keys for that user. By adding an administrative inline policy to a target user and creating access keys, the attacker gains programmatic access with the target user's elevated permissions. This combines IAM-007 (PutUserPolicy) with IAM-002 (CreateAccessKey) for lateral movement.",
+          "attribution": {
+            "text": "pathfinding.cloud - IAM-018 - iam:PutUserPolicy + iam:CreateAccessKey",
+            "link": "https://pathfinding.cloud/paths/iam-018"
+          },
+          "provider": "aws",
+          "parameters": [],
+          "outcome": {
+            "kind": "privilege_escalation",
+            "label": "Privilege escalation",
+            "partial": false
+          },
+          "result_summary": {
+            "status": "ok",
+            "has_data": true
+          }
+        }
+      },
+      {
+        "type": "attack-paths-scans",
+        "id": "aws-iam-privesc-attach-role-policy-update-assume-role",
+        "attributes": {
+          "name": "Managed Policy Attachment with Trust Policy Hijacking for Privilege Escalation (IAM-019)",
+          "short_description": "Attach administrative managed policies to a role and modify its trust policy to allow yourself to assume it, gaining elevated privileges without prior assume-role access.",
+          "description": "Detect principals who can attach managed policies to an IAM role and also update that role's trust policy. By attaching AdministratorAccess and modifying the trust policy to allow the attacker, the principal can then assume the role without needing pre-existing sts:AssumeRole permission. This combines IAM-009 (AttachRolePolicy) with IAM-012 (UpdateAssumeRolePolicy).",
+          "attribution": {
+            "text": "pathfinding.cloud - IAM-019 - iam:AttachRolePolicy + iam:UpdateAssumeRolePolicy",
+            "link": "https://pathfinding.cloud/paths/iam-019"
+          },
+          "provider": "aws",
+          "parameters": [],
+          "outcome": {
+            "kind": "privilege_escalation",
+            "label": "Privilege escalation",
+            "partial": false
+          },
+          "result_summary": {
+            "status": "ok",
+            "has_data": true
+          }
+        }
+      },
+      {
+        "type": "attack-paths-scans",
+        "id": "aws-iam-privesc-create-policy-version-update-assume-role",
+        "attributes": {
+          "name": "Policy Version Override with Trust Policy Hijacking for Privilege Escalation (IAM-020)",
+          "short_description": "Create a new version of a customer-managed policy attached to a role with administrative permissions and modify its trust policy to assume it, without prior assume-role access.",
+          "description": "Detect principals who can create new versions of customer-managed policies attached to roles and also update those roles' trust policies. By creating an administrative policy version and modifying the trust policy to allow the attacker, the principal can assume the role without needing pre-existing sts:AssumeRole permission. This combines IAM-001 (CreatePolicyVersion) with IAM-012 (UpdateAssumeRolePolicy).",
+          "attribution": {
+            "text": "pathfinding.cloud - IAM-020 - iam:CreatePolicyVersion + iam:UpdateAssumeRolePolicy",
+            "link": "https://pathfinding.cloud/paths/iam-020"
+          },
+          "provider": "aws",
+          "parameters": [],
+          "outcome": {
+            "kind": "privilege_escalation",
+            "label": "Privilege escalation",
+            "partial": false
+          },
+          "result_summary": {
+            "status": "ok",
+            "has_data": false
+          }
+        }
+      },
+      {
+        "type": "attack-paths-scans",
+        "id": "aws-iam-privesc-put-role-policy-update-assume-role",
+        "attributes": {
+          "name": "Inline Policy Injection with Trust Policy Hijacking for Privilege Escalation (IAM-021)",
+          "short_description": "Add an inline policy with administrative permissions to a role and modify its trust policy to allow yourself to assume it, gaining elevated privileges without prior assume-role access.",
+          "description": "Detect principals who can add inline policies to an IAM role and also update that role's trust policy. By adding an administrative inline policy and modifying the trust policy to allow the attacker, the principal can then assume the role without needing pre-existing sts:AssumeRole permission. This combines IAM-005 (PutRolePolicy) with IAM-012 (UpdateAssumeRolePolicy).",
+          "attribution": {
+            "text": "pathfinding.cloud - IAM-021 - iam:PutRolePolicy + iam:UpdateAssumeRolePolicy",
+            "link": "https://pathfinding.cloud/paths/iam-021"
+          },
+          "provider": "aws",
+          "parameters": [],
+          "outcome": {
+            "kind": "privilege_escalation",
+            "label": "Privilege escalation",
+            "partial": false
+          },
+          "result_summary": {
+            "status": "ok",
+            "has_data": true
+          }
+        }
+      },
+      {
+        "type": "attack-paths-scans",
+        "id": "aws-iam-privesc-delete-user-permissions-boundary",
+        "attributes": {
+          "name": "Permissions Boundary Removal for Self-Escalation (IAM-022)",
+          "short_description": "IAM users that can remove their own permissions boundary, if one is attached.",
+          "description": "Find IAM users whose policies allow iam:DeleteUserPermissionsBoundary on their own user ARN. The graph does not record whether a boundary is attached or whether removing it grants more access, so each result needs manual review.",
+          "attribution": {
+            "text": "pathfinding.cloud - IAM-022 - iam:DeleteUserPermissionsBoundary",
+            "link": "https://pathfinding.cloud/paths/iam-022"
+          },
+          "provider": "aws",
+          "parameters": [],
+          "outcome": {
+            "kind": "privilege_escalation",
+            "label": "Privilege escalation",
+            "partial": false
+          },
+          "result_summary": {
+            "status": "ok",
+            "has_data": true
+          }
+        }
+      },
+      {
+        "type": "attack-paths-scans",
+        "id": "aws-iam-privesc-delete-role-boundary-assume-role",
+        "attributes": {
+          "name": "Role Permissions Boundary Removal with Role Assumption (IAM-023)",
+          "short_description": "Delete an assumable role's permissions boundary to unlock its full permissions, then assume it.",
+          "description": "Detect principals who can delete a role's permissions boundary and also assume that role. Removing the boundary restores the role's broader attached permissions, which the actor then gains by assuming the role. The graph does not record whether a boundary is actually attached to the target role, so each result needs manual review.",
+          "attribution": {
+            "text": "pathfinding.cloud - IAM-023 - iam:DeleteRolePermissionsBoundary + sts:AssumeRole",
+            "link": "https://pathfinding.cloud/paths/iam-023"
+          },
+          "provider": "aws",
+          "parameters": [],
+          "outcome": {
+            "kind": "privilege_escalation",
+            "label": "Privilege escalation",
+            "partial": false
+          },
+          "result_summary": {
+            "status": "ok",
+            "has_data": false
+          }
+        }
+      },
+      {
+        "type": "attack-paths-scans",
+        "id": "aws-imagebuilder-privesc-passrole-create-image",
+        "attributes": {
+          "name": "EC2 Image Builder Pipeline with Privileged Role (IMAGEBUILDER-001)",
+          "short_description": "Build an EC2 Image Builder image whose infrastructure instance profile is a privileged role to run arbitrary code as that role.",
+          "description": "Detect principals who can pass IAM roles and drive an EC2 Image Builder pipeline. The build runs component code on an instance using a privileged instance-profile role, allowing arbitrary code execution as that role.",
+          "attribution": {
+            "text": "pathfinding.cloud - IMAGEBUILDER-001 - iam:PassRole + imagebuilder:CreateComponent + imagebuilder:CreateImage",
+            "link": "https://pathfinding.cloud/paths/imagebuilder-001"
+          },
+          "provider": "aws",
+          "parameters": [],
+          "outcome": {
+            "kind": "code_execution",
+            "label": "Code execution",
+            "partial": false
+          },
+          "result_summary": {
+            "status": "ok",
+            "has_data": false
+          }
+        }
+      },
+      {
+        "type": "attack-paths-scans",
+        "id": "aws-kinesisanalytics-privesc-passrole-create-application",
+        "attributes": {
+          "name": "Kinesis Data Analytics Application with Privileged Role (KINESISANALYTICS-001)",
+          "short_description": "Create and start a Kinesis Data Analytics application with a privileged role to run code as that role.",
+          "description": "Detect principals who can pass IAM roles, create Kinesis Data Analytics applications, and start them. The application runs with an attached privileged role, allowing code execution as that role.",
+          "attribution": {
+            "text": "pathfinding.cloud - KINESISANALYTICS-001 - iam:PassRole + kinesisanalytics:CreateApplication + kinesisanalytics:StartApplication",
+            "link": "https://pathfinding.cloud/paths/kinesisanalytics-001"
+          },
+          "provider": "aws",
+          "parameters": [],
+          "outcome": {
+            "kind": "code_execution",
+            "label": "Code execution",
+            "partial": false
+          },
+          "result_summary": {
+            "status": "ok",
+            "has_data": false
+          }
+        }
+      },
+      {
+        "type": "attack-paths-scans",
+        "id": "aws-lambda-privesc-passrole-create-function",
+        "attributes": {
+          "name": "Lambda Function Creation with Privileged Role (LAMBDA-001)",
+          "short_description": "Create a Lambda function with a privileged IAM role and invoke it to execute code with that role's permissions.",
+          "description": "Detect principals who can create Lambda functions with privileged IAM roles and invoke them. By passing a privileged role to a new Lambda function and invoking it, the attacker executes code with the role's permissions, gaining access to any resources the role can access.",
+          "attribution": {
+            "text": "pathfinding.cloud - LAMBDA-001 - iam:PassRole + lambda:CreateFunction + lambda:InvokeFunction",
+            "link": "https://pathfinding.cloud/paths/lambda-001"
+          },
+          "provider": "aws",
+          "parameters": [],
+          "outcome": {
+            "kind": "code_execution",
+            "label": "Code execution",
+            "partial": false
+          },
+          "result_summary": {
+            "status": "ok",
+            "has_data": true
+          }
+        }
+      },
+      {
+        "type": "attack-paths-scans",
+        "id": "aws-lambda-privesc-passrole-create-function-event-source",
+        "attributes": {
+          "name": "Lambda Function Creation with Event Source Trigger (LAMBDA-002)",
+          "short_description": "Create a Lambda function with a privileged IAM role and an event source mapping to trigger it automatically, executing code with the role's permissions.",
+          "description": "Detect principals who can create Lambda functions with privileged IAM roles and configure event source mappings to trigger them. By passing a privileged role to a new Lambda function and creating an event source mapping (DynamoDB stream, Kinesis, SQS), the attacker executes code with elevated privileges without needing to invoke the function directly.",
+          "attribution": {
+            "text": "pathfinding.cloud - LAMBDA-002 - iam:PassRole + lambda:CreateFunction + lambda:CreateEventSourceMapping",
+            "link": "https://pathfinding.cloud/paths/lambda-002"
+          },
+          "provider": "aws",
+          "parameters": [],
+          "outcome": {
+            "kind": "code_execution",
+            "label": "Code execution",
+            "partial": false
+          },
+          "result_summary": {
+            "status": "ok",
+            "has_data": true
+          }
+        }
+      },
+      {
+        "type": "attack-paths-scans",
+        "id": "aws-lambda-privesc-update-function-code",
+        "attributes": {
+          "name": "Lambda Function Code Injection (LAMBDA-003)",
+          "short_description": "Modify the code of an existing Lambda function to execute arbitrary commands with the function's execution role permissions.",
+          "description": "Detect principals who can update the code of existing Lambda functions. By replacing a Lambda function's code with malicious code, the attacker executes arbitrary commands with the privileges of the function's execution role when it is next invoked, either manually or via automatic triggers.",
+          "attribution": {
+            "text": "pathfinding.cloud - LAMBDA-003 - lambda:UpdateFunctionCode",
+            "link": "https://pathfinding.cloud/paths/lambda-003"
+          },
+          "provider": "aws",
+          "parameters": [],
+          "outcome": {
+            "kind": "code_execution",
+            "label": "Code execution",
+            "partial": false
+          },
+          "result_summary": {
+            "status": "ok",
+            "has_data": true
+          }
+        }
+      },
+      {
+        "type": "attack-paths-scans",
+        "id": "aws-lambda-privesc-update-function-code-invoke",
+        "attributes": {
+          "name": "Lambda Function Code Injection with Direct Invocation (LAMBDA-004)",
+          "short_description": "Modify the code of an existing Lambda function and invoke it directly to execute arbitrary commands with the function's execution role permissions.",
+          "description": "Detect principals who can update the code of existing Lambda functions and invoke them. By replacing a Lambda function's code with malicious code and invoking it directly, the attacker executes arbitrary commands with the privileges of the function's execution role immediately, without waiting for automatic triggers.",
+          "attribution": {
+            "text": "pathfinding.cloud - LAMBDA-004 - lambda:UpdateFunctionCode + lambda:InvokeFunction",
+            "link": "https://pathfinding.cloud/paths/lambda-004"
+          },
+          "provider": "aws",
+          "parameters": [],
+          "outcome": {
+            "kind": "code_execution",
+            "label": "Code execution",
+            "partial": false
+          },
+          "result_summary": {
+            "status": "ok",
+            "has_data": true
+          }
+        }
+      },
+      {
+        "type": "attack-paths-scans",
+        "id": "aws-lambda-privesc-update-function-code-add-permission",
+        "attributes": {
+          "name": "Lambda Function Code Injection with Resource Policy Grant (LAMBDA-005)",
+          "short_description": "Modify the code of an existing Lambda function and grant yourself invocation permission via its resource-based policy to execute code with the function's execution role.",
+          "description": "Detect principals who can update the code of existing Lambda functions and add permissions to their resource-based policies. By replacing a Lambda function's code and granting themselves invoke access through the resource-based policy, the attacker executes malicious code with the function's execution role without needing lambda:InvokeFunction as an IAM permission.",
+          "attribution": {
+            "text": "pathfinding.cloud - LAMBDA-005 - lambda:UpdateFunctionCode + lambda:AddPermission",
+            "link": "https://pathfinding.cloud/paths/lambda-005"
+          },
+          "provider": "aws",
+          "parameters": [],
+          "outcome": {
+            "kind": "code_execution",
+            "label": "Code execution",
+            "partial": false
+          },
+          "result_summary": {
+            "status": "ok",
+            "has_data": true
+          }
+        }
+      },
+      {
+        "type": "attack-paths-scans",
+        "id": "aws-lambda-privesc-passrole-create-function-add-permission",
+        "attributes": {
+          "name": "Lambda Function Creation with Resource Policy Invocation (LAMBDA-006)",
+          "short_description": "Create a Lambda function with a privileged IAM role and grant yourself invocation permission via its resource-based policy to execute code with the role's permissions.",
+          "description": "Detect principals who can create Lambda functions with privileged IAM roles and add permissions to their resource-based policies. By passing a privileged role to a new Lambda function and granting themselves invoke access through the resource-based policy, the attacker executes malicious code with elevated privileges without needing lambda:InvokeFunction as an IAM permission.",
+          "attribution": {
+            "text": "pathfinding.cloud - LAMBDA-006 - iam:PassRole + lambda:CreateFunction + lambda:AddPermission",
+            "link": "https://pathfinding.cloud/paths/lambda-006"
+          },
+          "provider": "aws",
+          "parameters": [],
+          "outcome": {
+            "kind": "code_execution",
+            "label": "Code execution",
+            "partial": false
+          },
+          "result_summary": {
+            "status": "ok",
+            "has_data": true
+          }
+        }
+      },
+      {
+        "type": "attack-paths-scans",
+        "id": "aws-omics-privesc-passrole-start-run",
+        "attributes": {
+          "name": "HealthOmics Workflow Run with Privileged Role (OMICS-001)",
+          "short_description": "Create and start an AWS HealthOmics workflow run with a privileged role to execute as that role.",
+          "description": "Detect principals who can pass IAM roles, create HealthOmics workflows, and start runs. A run executes with an attached privileged role, allowing arbitrary workflow code to act as that role.",
+          "attribution": {
+            "text": "pathfinding.cloud - OMICS-001 - iam:PassRole + omics:CreateWorkflow + omics:StartRun",
+            "link": "https://pathfinding.cloud/paths/omics-001"
+          },
+          "provider": "aws",
+          "parameters": [],
+          "outcome": {
+            "kind": "code_execution",
+            "label": "Code execution",
+            "partial": false
+          },
+          "result_summary": {
+            "status": "ok",
+            "has_data": false
+          }
+        }
+      },
+      {
+        "type": "attack-paths-scans",
+        "id": "aws-sagemaker-privesc-passrole-create-notebook",
+        "attributes": {
+          "name": "SageMaker Notebook Creation with Privileged Role (SAGEMAKER-001)",
+          "short_description": "Create a SageMaker notebook instance with a privileged IAM role to execute arbitrary code with the role's permissions via the Jupyter environment.",
+          "description": "Detect principals who can create SageMaker notebook instances with privileged IAM roles. By passing a privileged role to a new notebook instance, the attacker gains shell access through the Jupyter environment and can execute arbitrary commands with the role's permissions.",
+          "attribution": {
+            "text": "pathfinding.cloud - SAGEMAKER-001 - iam:PassRole + sagemaker:CreateNotebookInstance",
+            "link": "https://pathfinding.cloud/paths/sagemaker-001"
+          },
+          "provider": "aws",
+          "parameters": [],
+          "outcome": {
+            "kind": "code_execution",
+            "label": "Code execution",
+            "partial": false
+          },
+          "result_summary": {
+            "status": "ok",
+            "has_data": false
+          }
+        }
+      },
+      {
+        "type": "attack-paths-scans",
+        "id": "aws-sagemaker-privesc-passrole-create-training-job",
+        "attributes": {
+          "name": "SageMaker Training Job Creation with Privileged Role (SAGEMAKER-002)",
+          "short_description": "Create a SageMaker training job with a privileged IAM role to execute arbitrary container code with the role's permissions.",
+          "description": "Detect principals who can create SageMaker training jobs with privileged IAM roles. By passing a privileged role to a new training job with a malicious training script or container, the attacker executes code with elevated privileges and can exfiltrate credentials or modify AWS resources.",
+          "attribution": {
+            "text": "pathfinding.cloud - SAGEMAKER-002 - iam:PassRole + sagemaker:CreateTrainingJob",
+            "link": "https://pathfinding.cloud/paths/sagemaker-002"
+          },
+          "provider": "aws",
+          "parameters": [],
+          "outcome": {
+            "kind": "code_execution",
+            "label": "Code execution",
+            "partial": false
+          },
+          "result_summary": {
+            "status": "ok",
+            "has_data": false
+          }
+        }
+      },
+      {
+        "type": "attack-paths-scans",
+        "id": "aws-sagemaker-privesc-passrole-create-processing-job",
+        "attributes": {
+          "name": "SageMaker Processing Job Creation with Privileged Role (SAGEMAKER-003)",
+          "short_description": "Create a SageMaker processing job with a privileged IAM role to execute arbitrary container code with the role's permissions.",
+          "description": "Detect principals who can create SageMaker processing jobs with privileged IAM roles. By passing a privileged role to a new processing job with a malicious script or container, the attacker executes code with elevated privileges and can exfiltrate credentials or modify AWS resources.",
+          "attribution": {
+            "text": "pathfinding.cloud - SAGEMAKER-003 - iam:PassRole + sagemaker:CreateProcessingJob",
+            "link": "https://pathfinding.cloud/paths/sagemaker-003"
+          },
+          "provider": "aws",
+          "parameters": [],
+          "outcome": {
+            "kind": "code_execution",
+            "label": "Code execution",
+            "partial": false
+          },
+          "result_summary": {
+            "status": "ok",
+            "has_data": false
+          }
+        }
+      },
+      {
+        "type": "attack-paths-scans",
+        "id": "aws-sagemaker-privesc-presigned-notebook-url",
+        "attributes": {
+          "name": "SageMaker Presigned Notebook URL for Privilege Escalation (SAGEMAKER-004)",
+          "short_description": "Generate a presigned URL to access an existing SageMaker notebook instance and execute code with its execution role's permissions.",
+          "description": "Detect principals who can generate presigned URLs to access existing SageMaker notebook instances. By accessing the Jupyter environment via a presigned URL, the attacker can execute arbitrary code with the permissions of the notebook's execution role without creating any new resources.",
+          "attribution": {
+            "text": "pathfinding.cloud - SAGEMAKER-004 - sagemaker:CreatePresignedNotebookInstanceUrl",
+            "link": "https://pathfinding.cloud/paths/sagemaker-004"
+          },
+          "provider": "aws",
+          "parameters": [],
+          "outcome": {
+            "kind": "code_execution",
+            "label": "Code execution",
+            "partial": false
+          },
+          "result_summary": {
+            "status": "ok",
+            "has_data": false
+          }
+        }
+      },
+      {
+        "type": "attack-paths-scans",
+        "id": "aws-sagemaker-privesc-lifecycle-config-notebook",
+        "attributes": {
+          "name": "SageMaker Notebook Lifecycle Config Injection (SAGEMAKER-005)",
+          "short_description": "Inject a malicious lifecycle configuration into an existing SageMaker notebook to execute code with the notebook's execution role during startup.",
+          "description": "Detect principals who can inject malicious lifecycle configurations into existing SageMaker notebook instances. By stopping a notebook, attaching a malicious lifecycle config, and restarting it, the attacker executes arbitrary code with the notebook's execution role permissions during startup.",
+          "attribution": {
+            "text": "pathfinding.cloud - SAGEMAKER-005 - sagemaker:CreateNotebookInstanceLifecycleConfig + sagemaker:StopNotebookInstance + sagemaker:UpdateNotebookInstance + sagemaker:StartNotebookInstance",
+            "link": "https://pathfinding.cloud/paths/sagemaker-005"
+          },
+          "provider": "aws",
+          "parameters": [],
+          "outcome": {
+            "kind": "code_execution",
+            "label": "Code execution",
+            "partial": false
+          },
+          "result_summary": {
+            "status": "ok",
+            "has_data": false
+          }
+        }
+      },
+      {
+        "type": "attack-paths-scans",
+        "id": "aws-scheduler-privesc-passrole-create-schedule",
+        "attributes": {
+          "name": "EventBridge Scheduler Target with Privileged Role (SCHEDULER-001)",
+          "short_description": "Create an EventBridge Scheduler schedule that invokes a target using a privileged role to act as that role.",
+          "description": "Detect principals who can pass IAM roles and create EventBridge Scheduler schedules. A schedule invokes its target with an attached privileged role, letting an actor perform privileged API calls as that role.",
+          "attribution": {
+            "text": "pathfinding.cloud - SCHEDULER-001 - iam:PassRole + scheduler:CreateSchedule",
+            "link": "https://pathfinding.cloud/paths/scheduler-001"
+          },
+          "provider": "aws",
+          "parameters": [],
+          "outcome": {
+            "kind": "privilege_escalation",
+            "label": "Privilege escalation",
+            "partial": false
+          },
+          "result_summary": {
+            "status": "ok",
+            "has_data": false
+          }
+        }
+      },
+      {
+        "type": "attack-paths-scans",
+        "id": "aws-ssm-privesc-start-session",
+        "attributes": {
+          "name": "SSM Session Access for EC2 Role Credentials (SSM-001)",
+          "short_description": "Start an SSM session on an EC2 instance to access its attached role credentials through IMDS.",
+          "description": "Detect principals who can start SSM sessions on EC2 instances. This allows establishing a shell session on a running EC2 instance and retrieving the attached IAM role's temporary credentials from the Instance Metadata Service (IMDS), gaining that role's permissions.",
+          "attribution": {
+            "text": "pathfinding.cloud - SSM-001 - ssm:StartSession",
+            "link": "https://pathfinding.cloud/paths/ssm-001"
+          },
+          "provider": "aws",
+          "parameters": [],
+          "outcome": {
+            "kind": "code_execution",
+            "label": "Code execution",
+            "partial": false
+          },
+          "result_summary": {
+            "status": "ok",
+            "has_data": false
+          }
+        }
+      },
+      {
+        "type": "attack-paths-scans",
+        "id": "aws-ssm-privesc-send-command",
+        "attributes": {
+          "name": "SSM Send Command for EC2 Role Credentials (SSM-002)",
+          "short_description": "Execute commands on an EC2 instance via SSM Run Command to access its attached role credentials through IMDS.",
+          "description": "Detect principals who can send SSM commands to EC2 instances. This allows executing arbitrary commands on a running EC2 instance and retrieving the attached IAM role's temporary credentials from the Instance Metadata Service (IMDS), gaining that role's permissions.",
+          "attribution": {
+            "text": "pathfinding.cloud - SSM-002 - ssm:SendCommand",
+            "link": "https://pathfinding.cloud/paths/ssm-002"
+          },
+          "provider": "aws",
+          "parameters": [],
+          "outcome": {
+            "kind": "code_execution",
+            "label": "Code execution",
+            "partial": false
+          },
+          "result_summary": {
+            "status": "ok",
+            "has_data": false
+          }
+        }
+      },
+      {
+        "type": "attack-paths-scans",
+        "id": "aws-ssm-privesc-passrole-automation",
+        "attributes": {
+          "name": "SSM Automation Document with Privileged Role (SSM-003)",
+          "short_description": "Create and run an SSM Automation document with a privileged automation assume-role to act as that role.",
+          "description": "Detect principals who can pass IAM roles, create SSM documents, and start automation executions. An automation runs with a privileged assume-role, allowing arbitrary automation steps to act as that role.",
+          "attribution": {
+            "text": "pathfinding.cloud - SSM-003 - iam:PassRole + ssm:CreateDocument + ssm:StartAutomationExecution",
+            "link": "https://pathfinding.cloud/paths/ssm-003"
+          },
+          "provider": "aws",
+          "parameters": [],
+          "outcome": {
+            "kind": "code_execution",
+            "label": "Code execution",
+            "partial": false
+          },
+          "result_summary": {
+            "status": "ok",
+            "has_data": false
+          }
+        }
+      },
+      {
+        "type": "attack-paths-scans",
+        "id": "aws-sso-privesc-permission-set-escalation",
+        "attributes": {
+          "name": "Identity Center Permission Set Escalation (SSO-001)",
+          "short_description": "Create an administrative Identity Center permission set and assign it to gain organization-wide admin access.",
+          "description": "Detect principals that hold sso:CreatePermissionSet, sso:AttachManagedPolicyToPermissionSet, and sso:CreateAccountAssignment together. With all three, a principal can create a new IAM Identity Center permission set, attach the AdministratorAccess managed policy to it, and assign it to their own user or group for any account in the organization, gaining administrative access across the organization through the Identity Center portal.",
+          "attribution": {
+            "text": "pathfinding.cloud - SSO-001 - sso:CreatePermissionSet + sso:AttachManagedPolicyToPermissionSet + sso:CreateAccountAssignment",
+            "link": "https://pathfinding.cloud/paths/sso-001"
+          },
+          "provider": "aws",
+          "parameters": [],
+          "outcome": {
+            "kind": "privilege_escalation",
+            "label": "Privilege escalation",
+            "partial": false
+          },
+          "result_summary": {
+            "status": "ok",
+            "has_data": true
+          }
+        }
+      },
+      {
+        "type": "attack-paths-scans",
+        "id": "aws-sso-privesc-attach-managed-policy-permission-set",
+        "attributes": {
+          "name": "Identity Center Managed Policy Attachment (SSO-002)",
+          "short_description": "Attach an administrative managed policy to an existing permission set assigned to the actor to gain admin access.",
+          "description": "Detect principals with sso:AttachManagedPolicyToPermissionSet. Attaching AdministratorAccess to a permission set already assigned to the actor's identity escalates that assignment to administrative access.",
+          "attribution": {
+            "text": "pathfinding.cloud - SSO-002 - sso:AttachManagedPolicyToPermissionSet",
+            "link": "https://pathfinding.cloud/paths/sso-002"
+          },
+          "provider": "aws",
+          "parameters": [],
+          "outcome": {
+            "kind": "privilege_escalation",
+            "label": "Privilege escalation",
+            "partial": false
+          },
+          "result_summary": {
+            "status": "ok",
+            "has_data": true
+          }
+        }
+      },
+      {
+        "type": "attack-paths-scans",
+        "id": "aws-sso-privesc-put-inline-policy-permission-set",
+        "attributes": {
+          "name": "Identity Center Inline Policy Injection (SSO-003)",
+          "short_description": "Inject an administrative inline policy into an existing permission set assigned to the actor to gain admin access.",
+          "description": "Detect principals with sso:PutInlinePolicyToPermissionSet. Writing an administrative inline policy onto a permission set already assigned to the actor's identity escalates that assignment to administrative access.",
+          "attribution": {
+            "text": "pathfinding.cloud - SSO-003 - sso:PutInlinePolicyToPermissionSet",
+            "link": "https://pathfinding.cloud/paths/sso-003"
+          },
+          "provider": "aws",
+          "parameters": [],
+          "outcome": {
+            "kind": "privilege_escalation",
+            "label": "Privilege escalation",
+            "partial": false
+          },
+          "result_summary": {
+            "status": "ok",
+            "has_data": true
+          }
+        }
+      },
+      {
+        "type": "attack-paths-scans",
+        "id": "aws-stepfunctions-privesc-passrole-create-state-machine",
+        "attributes": {
+          "name": "Step Functions State Machine with Privileged Role (STEPFUNCTIONS-001)",
+          "short_description": "Create and execute a Step Functions state machine with a privileged role to make API calls as that role.",
+          "description": "Detect principals who can pass IAM roles, create Step Functions state machines, and start executions. A state machine executes tasks with an attached privileged role, allowing privileged API calls as that role.",
+          "attribution": {
+            "text": "pathfinding.cloud - STEPFUNCTIONS-001 - iam:PassRole + states:CreateStateMachine + states:StartExecution",
+            "link": "https://pathfinding.cloud/paths/stepfunctions-001"
+          },
+          "provider": "aws",
+          "parameters": [],
+          "outcome": {
+            "kind": "privilege_escalation",
+            "label": "Privilege escalation",
+            "partial": false
+          },
+          "result_summary": {
+            "status": "ok",
+            "has_data": false
+          }
+        }
+      },
+      {
+        "type": "attack-paths-scans",
+        "id": "aws-stepfunctions-privesc-update-state-machine",
+        "attributes": {
+          "name": "Step Functions Existing State Machine Update (STEPFUNCTIONS-002)",
+          "short_description": "Update an existing Step Functions state machine and execute it to make API calls as its privileged role.",
+          "description": "Detect principals who can update Step Functions state machines and start executions. Editing an existing state machine that already has a privileged role lets an actor run arbitrary tasks as that role without iam:PassRole. The graph does not model which state machine uses which role, so this lists every role trusting the states.amazonaws.com service; each result needs manual review to confirm an existing state machine actually uses the role.",
+          "attribution": {
+            "text": "pathfinding.cloud - STEPFUNCTIONS-002 - states:UpdateStateMachine + states:StartExecution",
+            "link": "https://pathfinding.cloud/paths/stepfunctions-002"
+          },
+          "provider": "aws",
+          "parameters": [],
+          "outcome": {
+            "kind": "privilege_escalation",
+            "label": "Privilege escalation",
+            "partial": false
+          },
+          "result_summary": {
+            "status": "ok",
+            "has_data": false
+          }
+        }
+      },
+      {
+        "type": "attack-paths-scans",
+        "id": "aws-sts-privesc-assume-role",
+        "attributes": {
+          "name": "Role Assumption for Privilege Escalation (STS-001)",
+          "short_description": "Assume IAM roles with elevated permissions by exploiting bidirectional trust between the starting principal and the target role.",
+          "description": "Detect principals who can assume other IAM roles via sts:AssumeRole. When a principal has sts:AssumeRole permission and the target role's trust policy allows the principal to assume it (bidirectional trust), the attacker gains all permissions of the target role. This enables privilege escalation when the target role has higher privileges than the starting principal.",
+          "attribution": {
+            "text": "pathfinding.cloud - STS-001 - sts:AssumeRole",
+            "link": "https://pathfinding.cloud/paths/sts-001"
+          },
+          "provider": "aws",
+          "parameters": [],
+          "outcome": {
+            "kind": "privilege_escalation",
+            "label": "Privilege escalation",
+            "partial": false
+          },
+          "result_summary": {
+            "status": "ok",
+            "has_data": false
+          }
+        }
+      },
+      {
+        "type": "attack-paths-scans",
+        "id": "aws-sts-privesc-cross-account-trust",
+        "attributes": {
+          "name": "Cross-Account Role Trust for Privilege Escalation (STS-002)",
+          "short_description": "Roles that trust an external account's root principal can be assumed by any principal in that account, enabling confused-deputy escalation.",
+          "description": "Detect IAM roles whose trust policy allows an external AWS account root principal (arn:aws:iam::<account-id>:root) to assume them. Any principal in the trusted external account that holds sts:AssumeRole can assume the role and gain its permissions, which is the confused-deputy escalation surface. The ingested graph does not record trust-policy conditions, so roles protected by an sts:ExternalId condition cannot be filtered out automatically and are surfaced here for manual review.",
+          "attribution": {
+            "text": "pathfinding.cloud - STS-002 - sts:AssumeRole",
+            "link": "https://pathfinding.cloud/paths/sts-002"
+          },
+          "provider": "aws",
+          "parameters": [],
+          "outcome": {
+            "kind": "privilege_escalation",
+            "label": "Privilege escalation",
+            "partial": false
+          },
+          "result_summary": {
+            "status": "ok",
+            "has_data": true
+          }
+        }
+      },
+      {
+        "type": "attack-paths-scans",
+        "id": "aws-sts-privesc-wildcard-trust",
+        "attributes": {
+          "name": "Potential Wildcard Role Trust (STS-003)",
+          "short_description": "Potential wildcard role trusts that need manual review before they are treated as assumable.",
+          "description": "Find IAM roles linked to a wildcard principal (\"AWS\": \"*\"). The ingested graph does not preserve trust-policy Effect or Condition fields, so a match can come from a Deny statement or a restricted Allow statement. Treat each result as a candidate for manual review, not as a confirmed assumable role.",
+          "attribution": {
+            "text": "pathfinding.cloud - STS-003 - sts:AssumeRole",
+            "link": "https://pathfinding.cloud/paths/sts-003"
+          },
+          "provider": "aws",
+          "parameters": [],
+          "outcome": {
+            "kind": "privilege_escalation",
+            "label": "Privilege escalation",
+            "partial": false
+          },
+          "result_summary": {
+            "status": "ok",
+            "has_data": false
+          }
+        }
+      }
+    ],
+    "meta": {
+      "version": "v1"
+    }
+  }
+}

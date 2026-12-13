@@ -1,0 +1,21 @@
+prowler iac --scan-path capstone/iac/before  (Prowler 5.48, trivy)
+FAIL:
+  FAIL AWS-0086 high No public access block so not blocking public acls
+  FAIL AWS-0087 high No public access block so not blocking public policies
+  FAIL AWS-0089 low Bucket has logging disabled
+  FAIL AWS-0090 medium Bucket does not have versioning enabled
+  FAIL AWS-0091 high No public access block so not blocking public acls
+  FAIL AWS-0093 high No public access block so not restricting public buckets
+  FAIL AWS-0094 low Bucket does not have a corresponding public access block.
+  FAIL AWS-0132 high Bucket does not encrypt data with a customer managed key.
+prowler iac --scan-path capstone/iac/after
+FAIL:
+  FAIL AWS-0089 low Bucket has logging disabled
+  FAIL AWS-0090 medium Bucket does not have versioning enabled
+  FAIL AWS-0132 high Bucket does not encrypt data with a customer managed key.
+PASS that were FAIL before (same CHECK_ID):
+  PASS AWS-0086 No issues found
+  PASS AWS-0087 No issues found
+  PASS AWS-0091 No issues found
+  PASS AWS-0093 No issues found
+  PASS AWS-0094 No issues found

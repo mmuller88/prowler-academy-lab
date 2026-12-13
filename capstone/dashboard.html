@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Cloudsmiths Posture</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+</head>
+<body class="h-screen overflow-hidden bg-slate-950 text-slate-100">
+  <main class="mx-auto flex h-full max-w-6xl flex-col gap-3 p-4">
+    <header class="flex items-end justify-between">
+      <div>
+        <p class="text-xs uppercase tracking-widest text-slate-400">Cyquins DEV · AWS 951042686288</p>
+        <h1 class="text-2xl font-semibold">Cloudsmiths Posture</h1>
+      </div>
+      <p id="scan-age" class="text-right text-sm text-slate-300"></p>
+    </header>
+    <section class="grid flex-1 grid-cols-4 gap-3">
+      <article class="rounded-xl bg-slate-900 p-4">
+        <p class="text-xs uppercase text-slate-400">Critical fails</p>
+        <p id="critical" class="text-4xl font-semibold text-red-400"></p>
+      </article>
+      <article class="rounded-xl bg-slate-900 p-4">
+        <p class="text-xs uppercase text-slate-400">High fails</p>
+        <p id="high" class="text-4xl font-semibold text-orange-400"></p>
+      </article>
+      <article class="col-span-2 rounded-xl bg-slate-900 p-4">
+        <p class="text-xs uppercase text-slate-400">Fail count since previous full scan</p>
+        <p id="delta" class="text-2xl font-semibold"></p>
+        <p id="delta-note" class="text-sm text-slate-400"></p>
+      </article>
+      <article class="col-span-2 rounded-xl bg-slate-900 p-4">
+        <p class="mb-2 text-xs uppercase text-slate-400">Compliance scored pass rate</p>
+        <div class="h-40"><canvas id="gauges"></canvas></div>
+      </article>
+      <article class="rounded-xl bg-slate-900 p-4">
+        <p class="mb-2 text-xs uppercase text-slate-400">Top 3 attack paths</p>
+        <ol id="paths" class="list-decimal space-y-2 pl-4 text-sm"></ol>
+      </article>
+      <article class="rounded-xl bg-slate-900 p-4">
+        <p class="mb-2 text-xs uppercase text-slate-400">Top muted findings</p>
+        <ul id="muted" class="space-y-2 text-sm"></ul>
+      </article>
+    </section>
+  </main>
+  <script>
+    const data = {"critical": 3, "high": 219, "fail": 743, "pass": 1008, "muted": 31, "failDelta": 51, "previousFail": 692, "scanId": "01a26fc8-3015-76b7-af3c-3e0d06611f16", "scanCompleted": "2026-12-13T14:27:53.741050Z", "scanAgeHours": 0.0, "gauges": [{"label": "CIS 7.0", "value": 50.0}, {"label": "ISO 27001", "value": 27.0}, {"label": "PCI-DSS 4.0", "value": 79.2}, {"label": "SOC 2", "value": 14.8}], "services": [{"name": "cloudwatch", "fail": 136}, {"name": "iam", "fail": 79}, {"name": "s3", "fail": 74}, {"name": "awslambda", "fail": 70}, {"name": "sagemaker", "fail": 55}], "paths": [{"name": "S3 Buckets with Anonymous Access", "detail": "Find S3 buckets that allow anonymous access."}, {"name": "IAM Statements Allowing All Actions", "detail": "Find IAM policy statements that allow all actions via wildcard (*)."}, {"name": "Internet-Exposed ALB/NLB Load Balancers", "detail": "Find ELBv2 (ALB/NLB) load balancers exposed to the internet with their listeners."}], "mutedTop": [{"name": "accessanalyzer_enabled", "count": 16}, {"name": "s3_bucket_server_access_logging_enabled", "count": 3}, {"name": "s3_bucket_public_access", "count": 2}]};
+    document.getElementById("critical").textContent = data.critical;
+    document.getElementById("high").textContent = data.high;
+    const sign = data.failDelta > 0 ? "+" : "";
+    document.getElementById("delta").textContent = sign + data.failDelta + " fails";
+    document.getElementById("delta-note").textContent =
+      data.previousFail + " on 2026-10-29 to " + data.fail + " on the latest full scan";
+    document.getElementById("scan-age").textContent =
+      "Last full scan " + data.scanAgeHours + "h ago · " + data.scanId + " · is_partial=false";
+    document.getElementById("paths").innerHTML = data.paths
+      .map((item) => "<li><span class=\"font-medium\">" + item.name + "</span><br><span class=\"text-slate-400\">" + item.detail + "</span></li>")
+      .join("");
+    document.getElementById("muted").innerHTML = data.mutedTop
+      .map((item) => "<li class=\"flex justify-between\"><span>" + item.name + "</span><span>" + item.count + "</span></li>")
+      .join("");
+    new Chart(document.getElementById("gauges"), {
+      type: "bar",
+      data: {
+        labels: data.gauges.map((item) => item.label),
+        datasets: [{
+          data: data.gauges.map((item) => item.value),
+          backgroundColor: ["#38bdf8", "#34d399", "#fbbf24", "#f87171"]
+        }]
+      },
+      options: {
+        indexAxis: "y",
+        responsive: true,
+        maintainAspectRatio: false,
+        plugins: { legend: { display: false } },
+        scales: {
+          x: { min: 0, max: 100, ticks: { color: "#94a3b8" }, grid: { color: "#1e293b" } },
+          y: { ticks: { color: "#e2e8f0" }, grid: { display: false } }
+        }
+      }
+    });
+  </script>
+</body>
+</html>

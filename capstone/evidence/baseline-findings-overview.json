@@ -1,0 +1,31 @@
+{
+  "tool": "prowler_get_findings_overview",
+  "args": {
+    "provider_id": "30d8b008-bb9d-4898-8981-af1590a4c56e"
+  },
+  "fetched_at": "2026-12-13T14:07:08.091898+00:00",
+  "response": {
+    "data": {
+      "type": "findings-overview",
+      "id": "n/a",
+      "attributes": {
+        "new": 24,
+        "changed": 3,
+        "unchanged": 1625,
+        "fail_new": 4,
+        "fail_changed": 2,
+        "pass_new": 19,
+        "pass_changed": 1,
+        "muted_new": 0,
+        "muted_changed": 0,
+        "total": 1656,
+        "fail": 692,
+        "muted": 4,
+        "pass": 942
+      }
+    },
+    "meta": {
+      "version": "v1"
+    }
+  }
+}

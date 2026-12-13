@@ -1,0 +1,60 @@
+Mutelist:
+  Accounts:
+    "951042686288":
+      Checks:
+        "s3_account_level_public_access_blocks":
+          Regions:
+            - "eu-west-1"
+          Resources:
+            - "951042686288"
+          Description: "Owner: platform-team | Rationale: kept from the existing tenant mutelist; account-level Block Public Access in eu-west-1 is intentionally off while the public asset buckets in that region are reviewed | Compensating control: bucket-level public access blocks and a bucket policy allowlist on every bucket that must stay private | Expiration: 2027-03-13 | Ticket: CAP-01"
+        "s3_bucket_public_access":
+          Regions:
+            - "*"
+          Resources:
+            - "test-public-bucket.*"
+            - "prowler-cyquins-scan-templates.*"
+          Description: "Owner: platform-team | Rationale: these buckets are deliberate public fixtures for the scan lab and the Cypress artifact templates | Compensating control: names are allowlisted, no customer data, and the rest of the account is not covered by this rule | Expiration: 2027-03-13 | Ticket: CAP-02"
+        "s3_bucket_level_public_access_block":
+          Regions:
+            - "*"
+          Resources:
+            - "test-public-bucket.*"
+            - "test-config-violation.*"
+          Description: "Owner: platform-team | Rationale: lab buckets created to fail Block Public Access on purpose | Compensating control: isolated from production data and named with a test- prefix that this rule matches | Expiration: 2027-03-13 | Ticket: CAP-03"
+        "s3_bucket_server_access_logging_enabled":
+          Regions:
+            - "*"
+          Resources:
+            - "test-.*"
+            - "cdk-hnb659fds-.*"
+          Description: "Owner: platform-team | Rationale: CDK bootstrap asset buckets and test- buckets are ephemeral build artifacts, not data stores | Compensating control: CloudTrail data events are not required here; application logs stay on the workload buckets, which this wildcard does not match | Expiration: 2027-03-13 | Ticket: CAP-04"
+        "s3_bucket_object_versioning":
+          Regions:
+            - "us-east-1"
+          Resources:
+            - "test-.*"
+          Description: "Owner: platform-team | Rationale: versioning on throwaway test buckets adds cost without recovery value | Compensating control: versioning stays required on every bucket whose name does not start with test- | Expiration: 2027-03-13 | Ticket: CAP-05"
+        "s3_bucket_secure_transport_policy":
+          Regions:
+            - "*"
+          Resources:
+            - "test-public-bucket.*"
+          Tags:
+            - "environment=dev"
+          Description: "Owner: platform-team | Rationale: tag-scoped mute for lab buckets that are public by design and therefore cannot deny non-TLS without breaking the fixture | Compensating control: the tag plus the test- name must both match; workload buckets keep the TLS-only policy | Expiration: 2027-03-13 | Ticket: CAP-06"
+        "accessanalyzer_enabled":
+          Regions:
+            - "*"
+          Resources:
+            - "*"
+          Exceptions:
+            Regions:
+              - "us-east-1"
+          Description: "Owner: platform-team | Rationale: unused regions do not need their own analyzer while the account home region is the one in scope | Compensating control: us-east-1 is excepted from this mute so the home-region analyzer stays visible | Expiration: 2027-03-13 | Ticket: CAP-07"
+        "cloudwatch_log_group_retention_policy_specific_days_enabled":
+          Regions:
+            - "us-east-1"
+          Resources:
+            - ".*containerinsights.*"
+          Description: "Owner: platform-team | Rationale: Container Insights performance log groups are high-volume telemetry, not an audit trail | Compensating control: application and VPC flow log groups are not matched by this resource pattern and keep a retention policy | Expiration: 2027-03-13 | Ticket: CAP-08"

@@ -1,0 +1,62 @@
+{
+  "tool": "prowler_search_providers",
+  "args": {
+    "provider_uid": [
+      "951042686288"
+    ]
+  },
+  "fetched_at": "2026-12-13T14:07:08.747551+00:00",
+  "response": {
+    "links": {
+      "first": "https://api.prowler.com/api/v1/providers?filter%5Buid%5D=951042686288&page%5Bnumber%5D=1",
+      "last": "https://api.prowler.com/api/v1/providers?filter%5Buid%5D=951042686288&page%5Bnumber%5D=1",
+      "next": null,
+      "prev": null
+    },
+    "data": [
+      {
+        "type": "providers",
+        "id": "30d8b008-bb9d-4898-8981-af1590a4c56e",
+        "attributes": {
+          "inserted_at": "2026-08-26T14:48:26.094427Z",
+          "updated_at": "2026-12-13T14:05:38.722897Z",
+          "provider": "aws",
+          "is_dynamic": false,
+          "is_imported": false,
+          "uid": "951042686288",
+          "alias": "4b58a3e1-8b2d-41a0-b106-302193f2c82c;Cypress Test Company",
+          "available": true,
+          "connection": {
+            "connected": true,
+            "last_checked_at": "2026-12-13T14:05:38.711475Z"
+          }
+        },
+        "relationships": {
+          "secret": {
+            "data": {
+              "type": "provider-secrets",
+              "id": "90bf6309-a2bd-4c0c-af11-74f758cdc50f"
+            }
+          },
+          "provider_groups": {
+            "meta": {
+              "count": 0
+            },
+            "data": []
+          }
+        },
+        "links": {
+          "self": "https://api.prowler.com/api/v1/providers/30d8b008-bb9d-4898-8981-af1590a4c56e"
+        }
+      }
+    ],
+    "meta": {
+      "pagination": {
+        "page": 1,
+        "pages": 1,
+        "count": 1
+      },
+      "version": "v1"
+    }
+  }
+}
