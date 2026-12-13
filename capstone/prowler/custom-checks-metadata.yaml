@@ -1,0 +1,5 @@
+CustomChecksMetadata:
+  aws:
+    Checks:
+      iam_user_accesskey_unused:
+        Severity: high

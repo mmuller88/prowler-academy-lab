@@ -82,3 +82,17 @@ After, the same command with `--config-file capstone/prowler/config.yaml`:
 - Scan summary: 1 failed, 2 passed.
 
 Key 1 stays FAIL on purpose. Rotating it is on the 30-day roadmap in the posture report.
+
+The same check also has a severity override in `capstone/prowler/custom-checks-metadata.yaml`. Default metadata rates `iam_user_accesskey_unused` as medium. The file sets `Severity: high` for that check only.
+
+```yaml
+CustomChecksMetadata:
+  aws:
+    Checks:
+      iam_user_accesskey_unused:
+        Severity: high
+```
+
+Before, `prowler aws --checks iam_user_accesskey_unused` wrote every row as medium.
+
+After, `prowler aws --checks iam_user_accesskey_unused --custom-checks-metadata-file capstone/prowler/custom-checks-metadata.yaml` wrote every row as high. The service table showed High 2 and Medium 0 for the two FAIL rows (both keys are over the default 45-day window in that run). PASS rows for users with no unused key were high as well. The override changes how the finding is ranked. It does not close the finding. The 180-day threshold above is what drops the break-glass key out of the FAIL list.
